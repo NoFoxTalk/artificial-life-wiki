@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>搜索 - 人造生命 MC百科</title>
+<meta name="description" content="搜索人造生命模组百科的物品、方块、生物、首领、分类与 93 条配方。">
+<meta name="theme-color" content="#241736">
+<link rel="icon" href="../assets/img/logo.png">
+<link rel="stylesheet" href="../assets/css/content.css">
+<link rel="stylesheet" href="../assets/css/wiki.css">
+</head>
+<body id="top">
+<header class="wiki-top">
+  <div class="wt-inner">
+    <button class="wt-menu" id="sideToggle" type="button" aria-label="打开导航菜单" aria-controls="wikiSide" aria-expanded="false">☰</button>
+    <a class="wt-brand" href="../index.html">
+      <img src="../assets/img/logo.png" alt="">
+      <span>人造生命<small>Artificial Life Wiki</small></span>
+    </a>
+    <div class="wt-search" role="search">
+      <input id="globalSearch" type="search" placeholder="搜索物品、方块、生物、配方…" aria-label="搜索百科" autocomplete="off">
+      <div class="search-drop" id="searchDrop" hidden></div>
+    </div>
+    <div class="wt-actions">
+      <span class="wt-ver">v1.0.1-beta</span>
+      <button class="wt-random" id="randomEntry" type="button" title="随机打开一个物品、方块或生物条目">随机条目</button>
+    </div>
+  </div>
+</header>
+<div class="wiki-shell">
+<aside class="wiki-side" id="wikiSide" aria-label="百科导航"><button class="side-close" id="sideClose" type="button" aria-label="关闭导航">×</button><div class="side-group"><div class="side-title">开始</div><a class="side-link" href="../index.html">模组首页</a><a class="side-link" href="../pages/guide.html">开荒指南</a><a class="side-link" href="../pages/mechanics.html">核心机制</a><a class="side-link" href="../pages/faq.html">常见问题</a></div><div class="side-group"><div class="side-title">物品图鉴 <span class="cnt">141</span></div><a class="side-link" href="../pages/items.html">全部物品<span class="cnt">141</span></a><a class="side-link" href="../categories/weapons.html">武器工具<span class="cnt">22</span></a><a class="side-link" href="../categories/armor.html">防具饰品<span class="cnt">22</span></a><a class="side-link" href="../categories/syringes.html">注射器<span class="cnt">17</span></a><a class="side-link" href="../categories/materials.html">材料与植物<span class="cnt">44</span></a><a class="side-link" href="../categories/boss-items.html">首领物品<span class="cnt">6</span></a><a class="side-link" href="../categories/functional.html">功能物品<span class="cnt">18</span></a><a class="side-link" href="../categories/spawn-eggs.html">刷怪蛋<span class="cnt">11</span></a><a class="side-link" href="../categories/music-discs.html">唱片<span class="cnt">1</span></a></div><div class="side-group"><div class="side-title">方块 <span class="cnt">18</span></div><a class="side-link" href="../pages/blocks.html">全部方块<span class="cnt">18</span></a></div><div class="side-group"><div class="side-title">生物与首领 <span class="cnt">15</span></div><a class="side-link" href="../pages/entities.html">全部生物与首领<span class="cnt">15</span></a><a class="side-link" href="../pages/entities.html#wild">野生幻形者<span class="cnt">8</span></a><a class="side-link" href="../pages/entities.html#bosses">首领<span class="cnt">4</span></a><a class="side-link" href="../pages/entities.html#minis">小首领<span class="cnt">3</span></a></div><div class="side-group"><div class="side-title">数据速查</div><a class="side-link" href="../pages/recipes.html">配方速查<span class="cnt">93</span></a><a class="side-link" href="../pages/progress.html">进度树<span class="cnt">16</span></a><a class="side-link" href="../pages/effects.html">状态效果<span class="cnt">13</span></a><a class="side-link active" href="../pages/search.html">搜索</a></div><div class="side-note">数据版本 1.0.1-beta<br>适用 Minecraft 1.20.1 · Forge<br>共 193 个页面</div></aside>
+<div class="side-backdrop" id="sideBackdrop"></div>
+<main class="wiki-main"><div class="wiki-main-inner">
+<nav class="crumbs" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep">›</span><span class="cur">搜索</span></nav>
+<div class="page-head">
+  <h1>搜索百科</h1>
+  <p class="lead">搜索物品、方块、生物与首领的名称或注册名，也可以搜索分类、页面与全部 93 条配方（按产物或材料名称）。</p>
+</div>
+<div id="searchPage">
+  <div class="search-panel">
+    <form id="searchForm" action="search.html" method="get" role="search">
+      <div class="search-box">
+        <input type="search" id="searchPageInput" name="q" placeholder="例如：钛锭、boss_enact、复合弓、星叶杨…" aria-label="搜索百科" autocomplete="off">
+      </div>
+    </form>
+  </div>
+  <p class="search-hint">提示：按 <span class="sr-kbd">Enter</span> 可把关键词写入网址，方便把结果链接发给别人；输入时会即时筛选。</p>
+  <p class="result-count" id="searchCount"></p>
+  <div class="search-results" id="searchResults"></div>
+  <div class="search-empty" id="searchEmpty">在上方输入关键词开始搜索。可以搜索物品名称或注册名（如“钛锭”“boss_enact”）、方块、生物、首领、配方，以及指南、机制与页面。</div>
+</div>
+<noscript><div class="callout warn stack"><span class="ci">⚠️</span><div>站内搜索需要启用 JavaScript；不启用时可以从左侧导航进入各个栏目与条目。</div></div></noscript>
+
+<footer class="wiki-footer">
+<span>人造生命（Artificial life）非官方百科 · 内容以 1.20.1forge-1.0.1-beta 为准 · 数据快照 2027-01-01</span>
+<span><a href="../pages/mechanics.html#mech-companion">伙伴机制</a> · <a href="../pages/recipes.html">配方速查</a> · <a href="#top">返回顶部 ↑</a></span>
+</footer>
+</div></main>
+</div>
+<script src="../assets/js/search-index.js"></script>
+<script src="../assets/js/wiki.js"></script>
+</body>
+</html>

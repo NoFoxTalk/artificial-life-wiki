@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人造生命 Artificial Life · MC 百科（Forge 1.20.1）</title>
+<meta name="description" content="人造生命（Artificial life）Forge 1.20.1 模组百科：概览、开荒指南、核心机制、全部物品、方块、首领、配方与进度。">
+<meta name="theme-color" content="#241736">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="stylesheet" href="assets/css/content.css">
+<link rel="stylesheet" href="assets/css/wiki.css">
+</head>
+<body id="top">
+<header class="wiki-top">
+  <div class="wt-inner">
+    <button class="wt-menu" id="sideToggle" type="button" aria-label="打开导航菜单" aria-controls="wikiSide" aria-expanded="false">☰</button>
+    <a class="wt-brand" href="index.html">
+      <img src="assets/img/logo.png" alt="">
+      <span>人造生命<small>Artificial Life Wiki</small></span>
+    </a>
+    <div class="wt-search" role="search">
+      <input id="globalSearch" type="search" placeholder="搜索物品、方块、生物、配方…" aria-label="搜索百科" autocomplete="off">
+      <div class="search-drop" id="searchDrop" hidden></div>
+    </div>
+    <div class="wt-actions">
+      <span class="wt-ver">v1.0.1-beta</span>
+      <button class="wt-random" id="randomEntry" type="button" title="随机打开一个物品、方块或生物条目">随机条目</button>
+    </div>
+  </div>
+</header>
+<div class="wiki-shell">
+<aside class="wiki-side" id="wikiSide" aria-label="百科导航"><button class="side-close" id="sideClose" type="button" aria-label="关闭导航">×</button><div class="side-group"><div class="side-title">开始</div><a class="side-link active" href="index.html">模组首页</a><a class="side-link" href="pages/guide.html">开荒指南</a><a class="side-link" href="pages/mechanics.html">核心机制</a><a class="side-link" href="pages/faq.html">常见问题</a></div><div class="side-group"><div class="side-title">物品图鉴 <span class="cnt">141</span></div><a class="side-link" href="pages/items.html">全部物品<span class="cnt">141</span></a><a class="side-link" href="categories/weapons.html">武器工具<span class="cnt">22</span></a><a class="side-link" href="categories/armor.html">防具饰品<span class="cnt">22</span></a><a class="side-link" href="categories/syringes.html">注射器<span class="cnt">17</span></a><a class="side-link" href="categories/materials.html">材料与植物<span class="cnt">44</span></a><a class="side-link" href="categories/boss-items.html">首领物品<span class="cnt">6</span></a><a class="side-link" href="categories/functional.html">功能物品<span class="cnt">18</span></a><a class="side-link" href="categories/spawn-eggs.html">刷怪蛋<span class="cnt">11</span></a><a class="side-link" href="categories/music-discs.html">唱片<span class="cnt">1</span></a></div><div class="side-group"><div class="side-title">方块 <span class="cnt">18</span></div><a class="side-link" href="pages/blocks.html">全部方块<span class="cnt">18</span></a></div><div class="side-group"><div class="side-title">生物与首领 <span class="cnt">15</span></div><a class="side-link" href="pages/entities.html">全部生物与首领<span class="cnt">15</span></a><a class="side-link" href="pages/entities.html#wild">野生幻形者<span class="cnt">8</span></a><a class="side-link" href="pages/entities.html#bosses">首领<span class="cnt">4</span></a><a class="side-link" href="pages/entities.html#minis">小首领<span class="cnt">3</span></a></div><div class="side-group"><div class="side-title">数据速查</div><a class="side-link" href="pages/recipes.html">配方速查<span class="cnt">93</span></a><a class="side-link" href="pages/progress.html">进度树<span class="cnt">16</span></a><a class="side-link" href="pages/effects.html">状态效果<span class="cnt">13</span></a><a class="side-link" href="pages/search.html">搜索</a></div><div class="side-note">数据版本 1.0.1-beta<br>适用 Minecraft 1.20.1 · Forge<br>共 193 个页面</div></aside>
+<div class="side-backdrop" id="sideBackdrop"></div>
+<main class="wiki-main"><div class="wiki-main-inner">
+
+<section class="home-hero" aria-label="模组简介">
+  <div class="hh-inner">
+    <div>
+      <span class="hh-eyebrow"><i></i>FORGE 1.20.1 · 幻形者 × 科技</span>
+      <h1>人造生命<small>Artificial Life</small></h1>
+      <p class="hh-quote">“当自然的诅咒遇上人类的科技，生命不再局限于单一形态。”</p>
+      <p class="hh-desc">以《变形者诅咒》（Shape Shifter Curse）为前置的 Forge 1.20.1 扩展模组。建立钛—铱—硅产业链，穿过丛林神庙的奇点之门，挑战四位首领，并把缩小版的它们带回家。</p>
+      <div class="hh-actions">
+        <a class="btn btn-primary" href="pages/guide.html">开始开荒 →</a>
+        <a class="btn btn-ghost" href="pages/items.html">浏览物品图鉴</a>
+      </div>
+      <div class="hh-chips"><span>版本 1.20.1forge-1.0.1-beta</span><span>Mod ID：artificial_life</span><span>141 件独立物品</span><span>93 条配方</span><span>16 个进度</span></div>
+    </div>
+    <div class="hh-art" aria-hidden="true"><div class="hh-orb"><img src="assets/img/logo.png" alt=""></div></div>
+  </div>
+  <div class="hh-stats" aria-label="内容统计">
+    <div class="hh-stat"><b>157</b><span>物品总数（含方块物品）</span></div>
+    <div class="hh-stat"><b>18</b><span>方块</span></div>
+    <div class="hh-stat"><b>17</b><span>生物实体（含 2 种分身）</span></div>
+    <div class="hh-stat"><b>4</b><span>首领</span></div>
+    <div class="hh-stat"><b>93</b><span>配方</span></div>
+    <div class="hh-stat"><b>16</b><span>进度</span></div>
+  </div>
+</section>
+<div class="quick-grid"><a class="quick-tile" href="pages/guide.html"><span class="quick-ico">🧭</span><span><b>开荒指南</b><small>从第一棵草到奇点之门 · 9 步</small></span><span class="arr">→</span></a><a class="quick-tile" href="pages/mechanics.html"><span class="quick-ico">🧠</span><span><b>核心机制</b><small>倒地救助 · 心灵 · 形态 · 小首领</small></span><span class="arr">→</span></a><a class="quick-tile" href="pages/items.html"><span class="quick-ico">🎒</span><span><b>物品图鉴</b><small>141 件独立物品 · 8 大分类</small></span><span class="arr">→</span></a><a class="quick-tile" href="pages/entities.html"><span class="quick-ico">🐾</span><span><b>生物与首领</b><small>8 种幻形者 · 4 位首领 · 3 种小首领</small></span><span class="arr">→</span></a><a class="quick-tile" href="pages/recipes.html"><span class="quick-ico">🧪</span><span><b>配方速查</b><small>93 条配方，可按站点筛选</small></span><span class="arr">→</span></a><a class="quick-tile" href="pages/effects.html"><span class="quick-ico">✨</span><span><b>状态效果</b><small>13 种自定义效果说明</small></span><span class="arr">→</span></a></div>
+<div class="home-overview embedded">
+
+    <div class="section-head">
+      <div class="eyebrow">Overview</div>
+      <h2>什么是「人造生命」？</h2>
+      <p class="lead">一部把「幻形」与「工业」硬接在一起的扩展模组：它不替代 Shape Shifter Curse，而是在它的形态、祭坛与力量体系之上，追加了一条用科技对抗诅咒的路线。</p>
+    </div>
+
+    <div class="grid cols-2" style="margin-bottom:22px">
+      <div class="card">
+        <h3>一句话认识它</h3>
+        <p><strong>人造生命（Artificial life）</strong>是由 NoFoxTalk 与四位同伴共同制作的 Forge 1.20.1 模组，Mod ID 为 <span class="mono">artificial_life</span>。它要求同时安装 <strong>Curios API</strong> 与 <strong>Shape Shifter Curse Forge</strong>，并依赖 GeckoLib 提供模型动画。</p>
+        <p>围绕「自然诅咒 × 人类科技」的主题，模组加入了钛、铱、硅、碳纤维与纳米集群等材料；自定义熔炼炉与基因研究台；三阶复合弓与穿甲箭；注射器与医疗救助；四条「人造形态」路线；四位首领与三种可养成的小首领；以及一个名为「奇点」的终局维度。</p>
+        <p>它并不是「换个贴图的变形模组」。以形态线为例：你需要先拥有 SSC 的对应永久形态，再制作个人信息终端，通过三阶段材料转化把诅咒「压」进科技里，才能成为艾曦、茵纳柯或阿瓦利。</p>
+      </div>
+      <div class="card">
+        <h3>设计主轴</h3>
+        <ul style="padding-left:20px;margin:0 0 12px">
+          <li><strong>幻形与科技交织</strong>：SSC 的祭坛不只是装饰——大量高级配方必须回到 SSC 祭坛，用月尘与塑形材料完成。</li>
+          <li><strong>从矿石到纳米</strong>：沙子烧出玻璃与粗硅副产物；深层钛矿带出粗铱粉；钻石块压成碳纤维；最后汇入纳米集群与铱钛合金。</li>
+          <li><strong>会「倒」的生存</strong>：致命伤害先进入倒地状态，队友、小首领或医疗注射器可以把你拉起来；实在没人来，还有概率触发的背水一战。</li>
+          <li><strong>有性格的同伴</strong>：克隆出来的小首领拥有背包、装备栏、指令、自动钓鱼与救援，还能在启用后接入 OpenAI 兼容接口进行 AI 对话。</li>
+          <li><strong>奇幻的终局</strong>：奇点维度把五种地形拼进同一个世界；地下的盾构机通道尽头，有一位首领在等你。</li>
+        </ul>
+        <div class="callout mint"><span class="ci">🧭</span><div><b>第一次来？</b> 不熟悉流程的读者可以先看 <a href="pages/guide.html" style="text-decoration:underline;color:#0d4a3b"><b>开荒指南</b></a>；想查某个物品或配方，直接去 <a href="pages/items.html" style="text-decoration:underline;color:#0d4a3b"><b>物品图鉴</b></a> 或 <a href="pages/recipes.html" style="text-decoration:underline;color:#0d4a3b"><b>配方速查</b></a>。</div></div>
+      </div>
+    </div>
+
+    <div class="grid cols-3">
+      <article class="card feature-card">
+        <div class="ico">🧬</div>
+        <h3>四条人造形态</h3>
+        <p>艾曦（冰雪）、茵纳柯（深水）、阿瓦利（羽族）与贝塔（暗夜）。前三条可通过终端由 SSC 永久形态转化而来，各自拥有 R / F 主动技能与保留自 SSC 的被动能力。</p>
+      </article>
+      <article class="card feature-card">
+        <div class="ico">👑</div>
+        <h3>四位首领 · 三位同伴</h3>
+        <p>茵纳柯、艾曦、阿瓦利、贝茨镇守奇点。击败前三位可获得信物，换取克隆密钥，召唤约 1/20 能力的小首领；极限模式开局还能自选一只作伙伴。</p>
+      </article>
+      <article class="card feature-card">
+        <div class="ico">⚙️</div>
+        <h3>钛 · 铱 · 硅产业链</h3>
+        <p>深层钛矿、铱矿与心灵矿构成资源骨架；熔炼炉以「主产物 + 概率副产物」的方式产出硅、精铁、玉金与各类粒状材料，再汇入合金与纳米集群。</p>
+      </article>
+      <article class="card feature-card">
+        <div class="ico">🏹</div>
+        <h3>三阶复合弓与穿甲箭</h3>
+        <p>复合弓 → 高碳复合弓 → 高碳合金复合弓，满弓伤害 10 / 15 / 20，最高 90% 护甲穿透与 +90% 弹道速度；三级穿甲箭分别附带创口、提速与真实伤害。</p>
+      </article>
+      <article class="card feature-card">
+        <div class="ico">🌌</div>
+        <h3>奇点维度与盾构机</h3>
+        <p>丛林神庙下层藏着未激活的传送门框架与激活台。进入「奇点」后，灵之方、凛冬之地、飞岩行瀑、丝楼迷野、繁茂地界按 512×512 方格拼接，地下还有盾构机通道。</p>
+      </article>
+      <article class="card feature-card">
+        <div class="ico">🧠</div>
+        <h3>心灵伤害与倒地救助</h3>
+        <p>直接攻击会按比例削减独立于生命的「心灵值」；心灵攻击 / 心灵防护附魔与钛、铱钛护甲彼此乘算。配合倒地、救助、背水一战与多种状态效果，重塑了战斗的容错。</p>
+      </article>
+    </div>
+
+    <div class="section-sub">
+      <h3>基本信息与前置</h3>
+      <p>信息取自 gradle.properties、mods.toml 与源码注册表</p>
+    </div>
+    <div class="grid cols-2" style="align-items:start">
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><th style="width:126px">中文名</th><td>人造生命</td></tr>
+            <tr><th>英文名</th><td>Artificial life</td></tr>
+            <tr><th>Mod ID</th><td><span class="mono">artificial_life</span></td></tr>
+            <tr><th>当前版本</th><td><span class="mono">1.20.1forge-1.0.1-beta</span></td></tr>
+            <tr><th>Minecraft</th><td>1.20.1（版本范围 [1.20.1, 1.21)）</td></tr>
+            <tr><th>加载器</th><td>Forge 47.4.10（[47,)）· Java 17</td></tr>
+            <tr><th>作者</th><td>NoFoxTalk、Bailujiangnan、Oceanshark、Ngbn、huoxing</td></tr>
+            <tr><th>许可</th><td><strong>All Rights Reserved（保留所有权利）</strong>。根目录的 LICENSE.txt / CREDITS.txt 为 Forge MDK 模板，并非本模组的授权声明。</td></tr>
+            <tr><th>包名</th><td><span class="mono">com.NoFoxTalk.artificial_life</span></td></tr>
+            <tr><th>构建产物</th><td><span class="mono">build/libs/artificial_life-1.20.1forge-1.0.1-beta.jar</span></td></tr>
+            <tr><th>百科快照</th><td>基于 2027-01-01 的本地工程与上述构建产物整理；非官方发布页。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>依赖 / 联动</th><th>版本要求</th><th>类型</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Minecraft</strong></td><td>1.20.1</td><td>必需</td></tr>
+            <tr><td><strong>Forge</strong></td><td>47.4.10（≥47）</td><td>必需</td></tr>
+            <tr><td><strong>Curios API</strong></td><td>5.14.1+1.20.1 及以上</td><td>必需（饰品栏）</td></tr>
+            <tr><td><strong>Shape Shifter Curse Forge</strong></td><td>1.10.4.0 及以上</td><td>必需（形态、祭坛、力量）</td></tr>
+            <tr><td>GeckoLib</td><td>4.8.4</td><td>必需（SSC 依赖）</td></tr>
+            <tr><td>JEI</td><td>15.75.0.244 及以上</td><td>可选 · 客户端</td></tr>
+            <tr><td>Jade（玉）</td><td>11.13.4+forge 及以上</td><td>可选 · 客户端</td></tr>
+            <tr><td>PaperDoll（纸娃娃）</td><td>1.0.0 及以上</td><td>可选 · 客户端</td></tr>
+            <tr><td>Changed（胶兽）</td><td>—</td><td>可选联动（手环的胶兽形态）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="table-note">缺少 Curios 或 Shape Shifter Curse 时模组不会正常加载；JEI / Jade / PaperDoll 未安装不影响运行。JEI 信息页、Jade 信息显示与纸娃娃兼容均由模组内置。</div>
+
+    <div class="callout warn stack">
+      <span class="ci">⚠️</span>
+      <div><b>先把话说在前面：1.0.1-beta 仍在开发中。</b> 本百科如实记录了当前版本里「已注册但未完成」的内容，避免你照着配方表白挖矿：<br>
+      · 基因研究台的「转化」页当前没有内置配方（只有「交换」页的 3 条兑换）；<br>
+      · 实验型催化剂 I–V、特工终端机、日/月/雨蓄能电池、生机精华、灯笼花、竹筒水管、焚竹筒等仅完成注册与贴图，暂无用途或获取来源；<br>
+      · 军规级匕首、首领身上那套装备不会掉落（掉落率为 0），当前也没有合成表；<br>
+      · 克隆艾曦 / 阿瓦利密钥所需「冰仙花」「星之精粹」暂无生存获取途径；部分饰品（紫水晶碎片/护垫、赤砚/余砚、磨牙饮血/杀人如麻、行医执照/专家会诊、好感/疏离信物）同样没有配方或掉落；<br>
+      · 野生「阿瓦利幻形者」（<span class="mono">avali_shifter</span>）已注册并会自然生成，但语言文件里还没有它的名字翻译和刷怪蛋。<br>
+      这些多是后续更新的内容；如果版本更新，请以游戏内新数据为准。</div>
+    </div>
+  
+</div>
+
+<footer class="wiki-footer">
+<span>人造生命（Artificial life）非官方百科 · 内容以 1.20.1forge-1.0.1-beta 为准 · 数据快照 2027-01-01</span>
+<span><a href="pages/mechanics.html#mech-companion">伙伴机制</a> · <a href="pages/recipes.html">配方速查</a> · <a href="#top">返回顶部 ↑</a></span>
+</footer>
+</div></main>
+</div>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/wiki.js"></script>
+</body>
+</html>

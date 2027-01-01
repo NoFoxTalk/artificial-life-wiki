@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>核心机制 - 人造生命 MC百科</title>
+<meta name="description" content="核心机制：人造生命（Artificial life）Forge 1.20.1 模组资料。">
+<meta name="theme-color" content="#241736">
+<link rel="icon" href="../assets/img/logo.png">
+<link rel="stylesheet" href="../assets/css/content.css">
+<link rel="stylesheet" href="../assets/css/wiki.css">
+</head>
+<body id="top">
+<header class="wiki-top">
+  <div class="wt-inner">
+    <button class="wt-menu" id="sideToggle" type="button" aria-label="打开导航菜单" aria-controls="wikiSide" aria-expanded="false">☰</button>
+    <a class="wt-brand" href="../index.html">
+      <img src="../assets/img/logo.png" alt="">
+      <span>人造生命<small>Artificial Life Wiki</small></span>
+    </a>
+    <div class="wt-search" role="search">
+      <input id="globalSearch" type="search" placeholder="搜索物品、方块、生物、配方…" aria-label="搜索百科" autocomplete="off">
+      <div class="search-drop" id="searchDrop" hidden></div>
+    </div>
+    <div class="wt-actions">
+      <span class="wt-ver">v1.0.1-beta</span>
+      <button class="wt-random" id="randomEntry" type="button" title="随机打开一个物品、方块或生物条目">随机条目</button>
+    </div>
+  </div>
+</header>
+<div class="wiki-shell">
+<aside class="wiki-side" id="wikiSide" aria-label="百科导航"><button class="side-close" id="sideClose" type="button" aria-label="关闭导航">×</button><div class="side-group"><div class="side-title">开始</div><a class="side-link" href="../index.html">模组首页</a><a class="side-link" href="../pages/guide.html">开荒指南</a><a class="side-link active" href="../pages/mechanics.html">核心机制</a><a class="side-link" href="../pages/faq.html">常见问题</a></div><div class="side-group"><div class="side-title">物品图鉴 <span class="cnt">141</span></div><a class="side-link" href="../pages/items.html">全部物品<span class="cnt">141</span></a><a class="side-link" href="../categories/weapons.html">武器工具<span class="cnt">22</span></a><a class="side-link" href="../categories/armor.html">防具饰品<span class="cnt">22</span></a><a class="side-link" href="../categories/syringes.html">注射器<span class="cnt">17</span></a><a class="side-link" href="../categories/materials.html">材料与植物<span class="cnt">44</span></a><a class="side-link" href="../categories/boss-items.html">首领物品<span class="cnt">6</span></a><a class="side-link" href="../categories/functional.html">功能物品<span class="cnt">18</span></a><a class="side-link" href="../categories/spawn-eggs.html">刷怪蛋<span class="cnt">11</span></a><a class="side-link" href="../categories/music-discs.html">唱片<span class="cnt">1</span></a></div><div class="side-group"><div class="side-title">方块 <span class="cnt">18</span></div><a class="side-link" href="../pages/blocks.html">全部方块<span class="cnt">18</span></a></div><div class="side-group"><div class="side-title">生物与首领 <span class="cnt">15</span></div><a class="side-link" href="../pages/entities.html">全部生物与首领<span class="cnt">15</span></a><a class="side-link" href="../pages/entities.html#wild">野生幻形者<span class="cnt">8</span></a><a class="side-link" href="../pages/entities.html#bosses">首领<span class="cnt">4</span></a><a class="side-link" href="../pages/entities.html#minis">小首领<span class="cnt">3</span></a></div><div class="side-group"><div class="side-title">数据速查</div><a class="side-link" href="../pages/recipes.html">配方速查<span class="cnt">93</span></a><a class="side-link" href="../pages/progress.html">进度树<span class="cnt">16</span></a><a class="side-link" href="../pages/effects.html">状态效果<span class="cnt">13</span></a><a class="side-link" href="../pages/search.html">搜索</a></div><div class="side-note">数据版本 1.0.1-beta<br>适用 Minecraft 1.20.1 · Forge<br>共 193 个页面</div></aside>
+<div class="side-backdrop" id="sideBackdrop"></div>
+<main class="wiki-main"><div class="wiki-main-inner">
+<nav class="crumbs" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep">›</span><span class="cur">核心机制</span></nav><div class="embedded">
+    <div class="section-head">
+      <h1>核心机制详解</h1>
+      <p class="lead">这一节把散落在源码与游戏内提示中的规则集中起来：先读懂它们，再看图鉴里的物品说明会轻松很多。</p>
+    </div>
+
+    <div class="mech-list">
+
+      <article class="mech" id="mech-downed">
+        <div class="mech-head">
+          <div class="mh-left"><div class="mech-ico">🩹</div><div><div class="kicker">Downed &amp; Rescue</div><h3>倒地与救助：死亡之前的最后三分钟</h3></div></div>
+          <span class="tag violet">玩家 / 小首领</span>
+        </div>
+        <div class="mech-body">
+          <ul>
+            <li>玩家或小首领受到致命伤害时不会立刻死亡，而是进入<strong>倒地</strong>状态：生命被固定在 1 点（半颗心），移动速度降为 40%，持续 <strong>3 分钟</strong>，期间治疗无法把生命抬超过 1 点。敌对生物会丢失以你为目标的锁定。</li>
+            <li><strong>阿瓦利形态</strong>倒地时间延长 50%（4 分 30 秒）；<strong>极限模式</strong>倒地时间 +100%（6 分钟）。饥饿导致的死亡不会触发倒地。</li>
+            <li>倒地期间可以按 <strong>E</strong>（默认按键）长按 3 秒「放弃挣扎」，直接进入最终死亡判定（仍可能被背水一战救回）。</li>
+            <li>被救起后以<strong>半血</strong>重新站起；救助过程中救助者或目标受击都会打断。</li>
+          </ul>
+          <div class="mech-cols">
+            <div class="mini-card">
+              <h4>他人救助（距离需 ≤2 格）</h4>
+              <ul>
+                <li><strong>空手</strong>：对准倒地者按住右键 3 秒进入救助状态，再持续引导 <strong>20 秒</strong>；不消耗物品。</li>
+                <li><strong>主手持医疗注射器</strong>：同样先按住右键 3 秒，再引导 <strong>10 秒</strong>；完成时消耗 1 支医疗注射器。</li>
+                <li>准备阶段需持续按住右键；进入引导后不必一直按着，但受击或离开范围会打断。</li>
+                <li>救助期间不能拿着其他物品（空手或医疗注射器）。</li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h4>自救与时长修正</h4>
+              <ul>
+                <li><strong>卫戍标签形态</strong>（阿瓦利 / 艾曦 / 茵纳柯）可以在倒地时空手长按右键徒手自救，引导时长 = <strong>65 − 10 × 奇点难度</strong> 秒（难度 1 时 55 秒，难度 100 时 1 秒）。</li>
+                <li>极限模式下，救助与自救的引导时间再减半。</li>
+                <li><strong>专家会诊</strong>：救助引导 −50%，被救者额外回 50% 生命，救起后施救者自身回复 50% 生命与心灵。</li>
+                <li><strong>行医执照</strong>：同上，比例为 30%。</li>
+                <li><strong>海洋之态 + 美西螈幻形者</strong>：施救者或目标满足时，救助引导时间减半。</li>
+              </ul>
+            </div>
+          </div>
+          <p class="small soft" style="margin-top:12px">小首领也会主动救助倒地的主人 / 友方玩家 / 友方小首领：无威胁时靠近引导，优先消耗背包里的医疗注射器，没有则空手救助；有威胁时先清除威胁。小首领倒地后也会爬向最近的队友，等待被救起。</p>
+        </div>
+      </article>
+
+      <article class="mech" id="mech-laststand">
+        <div class="mech-head">
+          <div class="mh-left"><div class="mech-ico">🔥</div><div><div class="kicker">Last Stand</div><h3>背水一战：0.01% 的奇迹</h3></div></div>
+          <span class="tag pink">每位玩家独立</span>
+        </div>
+        <div class="mech-body">
+          <p>最终死亡判定前（包括倒地超时后），玩家有概率触发<strong>背水一战</strong>：免除本次死亡、回满生命、清除火焰与倒地状态，并获得 5 分钟的「背水一战」效果以及附魔金苹果的全套效果（隐藏图标）：</p>
+          <div class="stat-row">
+            <span class="formula">基础概率 0.01%</span><span class="formula">每次真死 +0.01%</span><span class="formula">触发后重置为 0.01%</span><span class="formula">概率上限 100%</span>
+          </div>
+          <ul>
+            <li>失败（真正死亡）次数会持久化保存，重生后继续累计；触发后背水一战则把累计次数清零。</li>
+            <li>触发时获得：伤害吸收 IV（2 分钟）、生命恢复 II（20 秒）、抗火（5 分钟）、抗性提升 I（5 分钟）；状态栏只显示「背水一战」本身，持续 5 分钟。</li>
+            <li>默认规则下，<strong>每条命最多触发一次</strong>（重生后清零该标记）；开启 <span class="mono">artificial_life:infinite_last_stand</span> 后可以无限触发，但两次触发之间冷却 <strong>5 分钟</strong>。</li>
+            <li>创造 / 旁观模式不会触发。</li>
+          </ul>
+          <div class="mini-card" style="margin-top:12px">
+            <h4>极限模式专属：特殊记录</h4>
+            <p>极限模式世界中，吃食物会按饱食度每点 +0.2%、按饱和度每点 +0.3% 累计「特殊记录」；每生存一个游戏日（24000 tick）+1%，区间 0%~100%。该记录会<strong>直接加到背水一战的触发概率</strong>上。所以极限模式活得越久、吃得越好，越容易在关键时刻站起来。</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="mech" id="mech-mind">
+        <div class="mech-head">
+          <div class="mh-left"><div class="mech-ico">🧠</div><div><div class="kicker">Mind System</div><h3>心灵值、心灵伤害与两道附魔</h3></div></div>
+          <span class="tag violet">独立于生命值</span>
+        </div>
+        <div class="mech-body">
+          <p>每个带有心灵数据的生物都有一个独立于生命的<strong>心灵值</strong>，初始值与上限都等于其当前最大生命值。心灵值归零不会直接致死，而是触发<strong>心理创伤</strong>：10 秒内无法恢复心灵值；效果结束后心灵值回满至 100%。</p>
+          <ul>
+            <li><strong>直接攻击</strong>造成的心灵伤害 = 实际伤害 × 心灵倍率。基础倍率为 <strong>1.3</strong>；攻击者主手「心灵攻击」每级 +0.3（I~V 级对应 1.6 / 1.9 / 2.2 / 2.5 / 2.8）。</li>
+            <li>主手钛剑 / 钛砍刀：心灵伤害再 ×1.2；铱钛合金剑 / 铱钛合金砍刀：再 ×1.4（均与前述倍率乘算）。</li>
+            <li><strong>心灵防护</strong>（I~V 级，护甲附魔）：四件护甲全部附魔时，按整套中的最低等级，每级减少 20% 心灵伤害（V 级整套完全免疫）；未凑齐四件时，每件每级仅减少 5%，按各件等级累计。</li>
+            <li><strong>套装二次减免</strong>：整套钛塑形甲在「心灵防护」结算后的剩余心灵伤害上再减免 20%；整套铱钛合金塑形甲再减免 40%。首领及其分身不享受这套减免，小首领正常享受。</li>
+            <li>整套铱钛合金塑形甲还额外获得 10% 全伤害减免。</li>
+            <li>心灵值归零并触发心理创伤后，10 秒内不再重复触发；未受直接攻击 10 秒后，每秒恢复最大心灵值的 1%。</li>
+            <li>玩家的心灵值低于最大值 10% 时，会持续获得「恐惧」效果。</li>
+          </ul>
+          <div class="stat-row"><span class="tag violet">心灵攻击 I~V</span><span class="tag pink">心灵防护 I~V</span><span class="tag mint">钛 / 铱钛套装联动</span></div>
+        </div>
+      </article>
+
+      <article class="mech" id="mech-trust">
+        <div class="mech-head">
+          <div class="mh-left"><div class="mech-ico">💞</div><div><div class="kicker">Trust System</div><h3>好感度：从逃跑到跟随</h3></div></div>
+          <span class="tag pink">按玩家独立记录</span>
+        </div>
+        <div class="mech-body">
+          <p>好感度只作用于<strong>野生幻形者</strong>与<strong>小首领</strong>（不包括玩家、敌对首领与克隆体），每个玩家对同一只生物分别记录，初始值在 40%~60% 间随机，范围 0%~200%，随存档持久化。</p>
+          <div class="table-wrap" style="margin:10px 0 12px;box-shadow:none">
+            <table>
+              <thead><tr><th>好感区间</th><th>行为</th><th>主要变化方式</th></tr></thead>
+              <tbody>
+                <tr><td>&lt; 20%</td><td>逃离该玩家</td><td rowspan="4">喂食 <strong>+1%</strong><br>协助反击 / 击杀攻击者 <strong>+5%</strong><br>被该玩家攻击 <strong>−10%</strong><br>好感信物 <strong>+10%</strong> / 疏离信物 <strong>−10%</strong>（消耗品）</td></tr>
+                <tr><td>20% ~ 100%</td><td>保持中立（允许以该玩家为目标）</td></tr>
+                <tr><td>&gt; 100% ~ 150%</td><td>友好，不会主动攻击该玩家</td></tr>
+                <tr><td>&gt; 150%</td><td>尝试追随该玩家</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>小首领的属性还会直接受好感度加成：</strong>好感每满 10%，最大生命 +4、攻击力 +2。小首领的攻击力 = 主手武器面板攻击力的一半 + 好感度加成（空手时基础为 0.5）。所以别只把它当背包——多喂多带，它真的会变强。</p>
+          <p class="small soft">AI 挂机语录在挂机判定后会由小首领与好感 ≥80% 的野生幻形者触发（需在 AI 配置中开启）。</p>
+        </div>
+      </article>
+
+      <article class="mech" id="mech-forms">
+        <div class="mech-head">
+          <div class="mh-left"><div class="mech-ico">🧬</div><div><div class="kicker">Artificial Forms</div><h3>人造形态：把诅咒交给科技</h3></div></div>
+          <span class="tag violet">需 SSC 前置</span>
+        </div>
+        <div class="mech-body">
+          <p>人造形态是模组向 SSC 注册的自定义形态，没有进化线，外形与基础能力沿用对应 SSC 形态，再叠加本模组的主动技能与被动。默认按键：<strong>R</strong> = 主动能力一，<strong>F</strong> = 主动能力二（可在按键绑定中修改）。</p>
+          <div class="table-wrap" style="margin:10px 0 14px;box-shadow:none">
+            <table>
+              <thead><tr><th style="white-space:nowrap">形态</th><th>终端来源</th><th>生命</th><th>主动技能</th><th>被动与特色（节选）</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><strong>艾曦</strong><br><span class="mono">icy</span></td><td>雪狐三阶段<br><span class="mono">snow_fox_3</span></td><td>20</td>
+                  <td><strong>R · 寒霜</strong>：对自身 10 格内所有非队友实体施加 30 秒缓慢 III 与冰冻，冷却 50 秒。</td>
+                  <td>保留雪狐三段跳、落地弹跳与下落攻击、细雪行走、雪球强化；受击时对攻击者施加 3 秒缓慢 I 与冰冻；站在积雪/冰块上每 2 秒回 1 点生命；免疫冰冻伤害并清除/免疫缓慢；惧火。</td>
+                </tr>
+                <tr>
+                  <td><strong>茵纳柯</strong><br><span class="mono">enact</span></td><td>美西螈三阶段<br><span class="mono">axolotl_3</span></td><td>沿用 SSC 美西螈</td>
+                  <td><strong>R · 水波冲击</strong>：向前释放 20×5×5 的穿透水浪，对沿途生物造成 20 点真实伤害并大幅击退；目标因击退撞上障碍再受 20 点动能伤害，冷却 10 秒。<br><strong>F · 水流爆破</strong>：沿用 SSC 美西螈的冲刺水爆能力。</td>
+                  <td>完整保留美西螈的水下呼吸与水量（湿润度影响最大生命与回复）、逐浪冲刺、冲刺跳跃与攻击、爬行、落地保护、水生视觉等；非逐浪状态行动迟缓，非肉类食物无法充饥。</td>
+                </tr>
+                <tr>
+                  <td><strong>阿瓦利</strong><br><span class="mono">avali</span></td><td>蝙蝠三阶段 / 羽族<br><span class="mono">bat_3</span> / <span class="mono">bat_3_sub_avali</span></td><td>30</td>
+                  <td><strong>R · 隐匿</strong>：自身与全部随身物品、装备隐形 30 秒，冷却 60 秒。<br><strong>F · 护盾</strong>：30 秒内免疫一次任意伤害或负面状态（包括 <span class="mono">/kill</span>），抵挡后进入 90 秒冷却。</td>
+                  <td>所有伤害 −30%；自身受到的负面效果会返还给施加者/攻击者；倒地等待时间 +50%；保留羽族滑翔、鞘翅飞行、冲刺跳跃、撞墙免伤、侧墙攀附等，但入水/淋雨变慢、高温降低生命，受羽族护甲限制。</td>
+                </tr>
+                <tr>
+                  <td><strong>贝塔</strong><br><span class="mono">beta</span></td><td>终端暂不可转化<br>（可见 SSC 蝙蝠三阶段能力）</td><td>20 + 最多 +80 临时上限</td>
+                  <td><strong>R · 疾冲</strong>：沿视线方向高速冲刺 3 秒，饱食度消耗 ×1.5，撞击沿途生物造成 2 倍动能伤害，期间自身受伤减半，冷却 10 秒。</td>
+                  <td>攻击命中使目标虚弱 I 1 秒；攻击吸血 100% 转化为临时生命上限（5 秒冷却、无过期时间、最多 +80）；半径 5 格内敌对生物每秒受 1 点真实伤害；高亮 20 格内所有生物（仅自己可见）；保留蝙蝠夜视、贴墙、倒挂、滑翔等与畏光/素食弱点。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mech-cols">
+            <div class="mini-card">
+              <h4>标签：卫戍 / 协议</h4>
+              <p><strong>阿瓦利、艾曦、茵纳柯</strong>属于「卫戍」标签形态，倒地后可空手长按右键自救；<strong>贝塔</strong>属于「协议」标签形态。标签也会显示在个人信息终端中。</p>
+            </div>
+            <div class="mini-card">
+              <h4>形态切换手环</h4>
+              <p>放在背包或佩戴在手环栏即可按 <strong>C</strong> 打开；单人游戏打开时世界会暂停。手环可以记录当前形态（仅 SP 特殊形态、人造形态与 Changed 胶兽形态可记录，且变身后需等待 1 分钟），再从轮盘切换。移入中心并确认可变回人类、消除诅咒；未安装 Changed 时无法切换为胶兽形态。</p>
+            </div>
+          </div>
+          <div class="mini-card" style="margin-top:12px">
+            <h4>终端转化：3 阶段、按玩家确定性抽取</h4>
+            <p style="margin-bottom:6px">每个阶段的需求由若干「候选池」各抽一种材料、数量在区间内随机；抽取结果按玩家 UUID + 方案 + 阶段固定，同一玩家始终相同，不同玩家可能不同。三个阶段彼此独立：</p>
+            <ul>
+              <li><strong>阶段 1</strong>：矿材池 2~6 个 + SSC 基础材料池 2~4 个。</li>
+              <li><strong>阶段 2</strong>：矿材池 4~12 个 + SSC 进阶材料池 3~6 个。</li>
+              <li><strong>阶段 3</strong>：对应首领信物 ×1 + 矿材池 6~18 个 + SSC 进阶材料池 4~8 个。</li>
+            </ul>
+            <p style="margin-top:6px"><strong>矿材池（9 种）：</strong>精铁、玉金、粗硅粉、高能煤炭粒、净化钻粒、帝皇绿粒、青玉石粒、聚能红石粒、粗铱粉（均为熔炼炉副产物）。<br>
+            <strong>SSC 基础池（6 种）：</strong>未处理月尘、月尘水晶碎片、丝露、灵质破布、炫光棱镜、催化剂。<br>
+            <strong>SSC 进阶池（12 种）：</strong>塑形核心、超级塑形核心、强效催化剂、共鸣核心、月尘矩阵，以及冰霜/奔涌/暗夜/沙丘/狐火/蛛网/丛林七种催化剂核心。</p>
+            <p class="small soft" style="margin-top:6px">目前终端只为三条路线注册了方案：雪狐三阶段→艾曦、美西螈三阶段→茵纳柯、蝙蝠/羽族→阿瓦利。其他 SSC 永久形态（豹猫、蜘蛛、阿努比斯狼、魔宠狐狸等）暂未配置转化方案；贝塔不在终端方案中。</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="mech" id="mech-companion">
+        <div class="mech-head">
+          <div class="mh-left"><div class="mech-ico">🤖</div><div><div class="kicker">Mini Boss Companions</div><h3>小首领：会背包装备、会钓鱼、会聊天的 1/20 首领</h3></div></div>
+          <span class="tag mint">三种：茵纳柯 / 艾曦 / 阿瓦利</span>
+        </div>
+        <div class="mech-body">
+          <p>用小首领克隆密钥右键地面即可放置。它们是约<strong>首领 1/20 能力</strong>的缩小复制体，可以交互背包、自动拾取物品、使用装备并接入好感度系统。每条密钥对应一种小首领，放置后即绑定放置者为主人。</p>
+          <div class="mech-cols">
+            <div class="mini-card">
+              <h4>怎么交互</h4>
+              <ul>
+                <li><strong>空手右键</strong>（主副手都必须空）打开它的背包 / 物品栏 / 装备 / 饰品 / 指令界面；手持其他物品时不会打开。</li>
+                <li><strong>潜行 + 右键</strong>循环切换指令：跟随 → 巡逻 → 待命。</li>
+                <li>手持好感信物右键放行给好感系统（+10%）；手持食物右键可喂食（+1%）。</li>
+                <li>只有主人可以下达指令，可配置让 AI 只听从主人。</li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h4>它的「工作」</h4>
+              <ul>
+                <li><strong>27 格随身背包 + 9 格物品栏</strong>：背包自动拾取掉落物、存装备与弹药；物品栏放药水、注射器、金苹果等消耗品，会按「先保主人、再保自己」的优先级自动使用。</li>
+                <li><strong>装备栏</strong>：4 格护甲 + 主手 + 副手。会自动换上背包里更好的护甲（受 SSC 形态护甲限制）、优先把盾牌/不死图腾/火把放到副手，并挑综合评分最高的武器一直持在主手；死亡时物品一并掉落。</li>
+                <li><strong>战斗与保护</strong>：保护主人及附近同队玩家；面对苦力怕会保持距离并用自带远程手段或你给的弓/箭清除，不会无脑近战；目标超过 10 格或无法接近时优先远程。</li>
+                <li><strong>钓鱼</strong>：主人挂机、附近有可钓鱼水源且背包里有鱼竿时自动钓鱼。</li>
+                <li><strong>救援</strong>：无威胁时救助倒地的你或友方；有威胁时先清敌。</li>
+                <li><strong>指令模式</strong>：跟随（默认，远距离会传送到主人身边）、巡逻（以指令位置为中心小范围游荡）、待命（原地不动，仅反击贴身目标）。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout mint" style="margin-top:14px"><span class="ci">💬</span><div><b>AI 对话（默认关闭，需要自备 OpenAI 兼容接口）</b><br>
+          在模组列表的「配置」中打开 AI 配置界面（或编辑 <span class="mono">config/artificial_life-ai.toml</span>），启用并填写 API 地址、API Key、模型名称后，小首领与幻形者就能用 <span class="mono">/chat &lt;小首领名字&gt; &lt;内容&gt;</span> 回应。可配置项包括：温度（0~2）、最大回复长度（32~4096 token）、请求超时（5~120 秒）、对话冷却（0~60 秒）、聆听范围（8~128 格）、记忆轮数（0~20）、是否允许对其他玩家开放聊天（白名单/黑名单）、是否允许 AI 执行行动、是否开启挂机语录（挂机判定 30~3600 秒，间隔 10~600 秒）。默认启用状态为关，模型默认 <span class="mono">gpt-4o-mini</span>，API 地址默认 <span class="mono">https://api.openai.com/v1</span>。使用第三方服务时，对话内容会发送到你所填的服务；请勿在不信任的环境里填入敏感 Key。</div></div>
+          <p class="small soft" style="margin-top:12px">三种小首领各有人格设定：茵纳柯温和念旧、艾曦冷静克制、阿瓦利自信骄傲。它们也会和野生幻形者一样按物种拥有不同的聊天风格与颜色。</p>
+        </div>
+      </article>
+
+      <article class="mech" id="mech-furnace">
+        <div class="mech-head">
+          <div class="mh-left"><div class="mech-ico">🔥</div><div><div class="kicker">Smelting Furnace</div><h3>熔炼炉：主产物 + 概率副产物的工业心脏</h3></div></div>
+          <span class="tag amber">SSC 祭坛合成</span>
+        </div>
+        <div class="mech-body">
+          <p>熔炼炉（<span class="mono">molten_fire_furnace</span>）是一台四槽机器：左侧放被融炼物与燃料，中间放催化剂（仅加速、不消耗），右侧上方是主产物出口，下方是副产物出口。内置配方基础耗时 10 秒/个，副产物基础概率 50%；同时它会自动兜底匹配所有原版熔炉（Smelting）配方（包括其他模组用数据包添加的），这些兜底配方没有副产物，耗时取配方自身时间。</p>
+          <div class="table-wrap" style="margin:12px 0;box-shadow:none">
+            <table>
+              <thead><tr><th>输入</th><th>主产物</th><th>副产物（50%）</th></tr></thead>
+              <tbody>
+                <tr><td>粗铁块</td><td>铁块</td><td>精铁</td></tr>
+                <tr><td>粗金块</td><td>金块</td><td>玉金</td></tr>
+                <tr><td>粗铜块</td><td>铜块</td><td>—</td></tr>
+                <tr><td>沙子</td><td>玻璃</td><td>粗硅粉</td></tr>
+                <tr><td>煤矿石 / 深层煤矿石</td><td>煤炭</td><td>高能煤炭粒</td></tr>
+                <tr><td>钻石矿石 / 深层钻石矿石</td><td>钻石</td><td>净化钻粒</td></tr>
+                <tr><td>绿宝石矿石 / 深层绿宝石矿石</td><td>绿宝石</td><td>帝皇绿粒</td></tr>
+                <tr><td>青金石矿石 / 深层青金石矿石</td><td>青金石</td><td>青玉石粒</td></tr>
+                <tr><td>红石矿石 / 深层红石矿石</td><td>红石</td><td>聚能红石粒</td></tr>
+                <tr><td>下界金矿石</td><td>金锭</td><td>玉金</td></tr>
+                <tr><td>下界石英矿石</td><td>下界石英</td><td>—</td></tr>
+                <tr><td>远古残骸</td><td>下界合金碎片</td><td>—</td></tr>
+                <tr><td><strong>深层钛矿石</strong>（精准采集的方块）</td><td><strong>钛锭</strong></td><td><strong>粗铱粉</strong></td></tr>
+                <tr><td>铱矿石（方块）</td><td>铱锭</td><td>—</td></tr>
+                <tr><td>心灵矿石 / 深层心灵矿石（方块）</td><td>心灵晶簇</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap" style="box-shadow:none">
+            <table>
+              <thead><tr><th>催化剂</th><th>合成（工作台 3×3）</th><th>速度倍率</th><th>标准 10 秒配方耗时</th></tr></thead>
+              <tbody>
+                <tr><td>铁质催化剂</td><td>8 铁锭 + 熔炼炉</td><td>1.25×</td><td>8 秒</td></tr>
+                <tr><td>金质催化剂</td><td>8 金锭 + 熔炼炉</td><td>1.5×</td><td>约 6.7 秒</td></tr>
+                <tr><td>钻石催化剂</td><td>8 钻石 + 熔炼炉</td><td>2×</td><td>5 秒</td></tr>
+                <tr><td>钛催化剂</td><td>8 钛锭 + 熔炼炉</td><td>2.5×</td><td>4 秒</td></tr>
+                <tr><td>铱钛合金催化剂</td><td>8 铱钛合金锭 + 熔炼炉</td><td>4×</td><td>2.5 秒</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small soft" style="margin-top:10px">催化剂不会消耗，只影响耗时；原版熔炉配方自动接入时也享受催化剂加速。实验型催化剂 I–V 不属于这套加速表（尚未启用）。</p>
+        </div>
+      </article>
+
+      <article class="mech" id="mech-gene">
+        <div class="mech-head">
+          <div class="mh-left"><div class="mech-ico">🧫</div><div><div class="kicker">Gene Research Bench</div><h3>基因研究台：目前只有「交换」页能用</h3></div></div>
+          <span class="tag amber">开发中</span>
+        </div>
+        <div class="mech-body">
+          <p>基因研究台右键打开界面，分为「转化」与「交换」两页。<strong>转化页</strong>设计为一格进一格出的物品转化（界面与流程已完成），但 1.0.1-beta 的内置配方表为空，放入物品只会提示「该物品暂无可用转化配方」。<strong>交换页</strong>目前提供三条兑换，直接用玩家背包（含快捷栏）里的材料扣取，产物放不下时会掉在脚边：</p>
+          <div class="table-wrap" style="margin:10px 0;box-shadow:none">
+            <table>
+              <thead><tr><th>产物</th><th>所需材料</th></tr></thead>
+              <tbody>
+                <tr><td><strong>克隆茵纳柯密钥</strong></td><td>茵纳柯信物 ×1 + 纳米集群 ×8 + 心灵晶簇 ×8</td></tr>
+                <tr><td><strong>克隆艾曦密钥</strong></td><td>艾曦信物 ×1 + 冰仙花 ×8 + 钛锭 ×8</td></tr>
+                <tr><td><strong>克隆阿瓦利密钥</strong></td><td>阿瓦利信物 ×1 + 星之精粹 ×8 + 碳纤维板 ×8</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small soft">其中冰仙花与星之精粹目前无生存获取途径；详见开荒指南第 7 步与常见问题。</p>
+        </div>
+      </article>
+
+      <article class="mech" id="mech-singularity">
+        <div class="mech-head">
+          <div class="mh-left"><div class="mech-ico">🌌</div><div><div class="kicker">The Singularity</div><h3>奇点维度：五种地形的拼盘</h3></div></div>
+          <span class="tag violet">终局内容</span>
+        </div>
+        <div class="mech-body">
+          <p><strong>奇点（<span class="mono">artificial_life:singularity</span>）</strong>是一个与主世界同样有昼夜与蓝天的维度（高度 -64~384，床可使用，但不能用重生锚）。地形由五种区域按 512×512 的方格拼接、边界平滑过渡；五个区域之外由凛冬之地的雪原无限延伸（只有飞岩行瀑的空岛下方是虚空）。</p>
+          <div class="table-wrap" style="margin:10px 0;box-shadow:none">
+            <table>
+              <thead><tr><th>区域（群系）</th><th>地形与内容</th><th>自然生成的幻形者</th></tr></thead>
+              <tbody>
+                <tr><td><strong>灵之方</strong> spirit_plain</td><td>全由灵魂沙 / 灵魂土构成的地表，传送门落点区中心约在 (512, 0)；长有星叶杨与枫树。</td><td>—</td></tr>
+                <tr><td><strong>凛冬之地</strong> winterland</td><td>主世界地形 + 2~10 格厚细雪覆盖；区域外也由这片雪原延伸。</td><td>雪狐幻形者（权重 10）</td></tr>
+                <tr><td><strong>飞岩行瀑</strong> floating_islands</td><td>虚空中的空岛群，橡木草原与流入虚空的河流 / 瀑布。</td><td>羽族幻形者（权重 8）</td></tr>
+                <tr><td><strong>丝楼迷野</strong> silk_maze</td><td>充满蜘蛛网的大型地下洞窟。</td><td>蜘蛛幻形者（权重 8）</td></tr>
+                <tr><td><strong>繁茂地界</strong> lush_realm</td><td>地下深层巨型繁茂洞穴。</td><td>美西螈幻形者（权重 8）</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mech-cols">
+            <div class="mini-card">
+              <h4>如何进入</h4>
+              <ul>
+                <li>丛林神庙下层固定生成未激活的 3×4 奇点传送器框架与激活台。</li>
+                <li>也可自己搭建任意 3×4 至 21×21 的矩形奇点传送器框架（内部保持空气），并在 3 格内放置激活台。</li>
+                <li>手持奇点传送密钥：先右键激活台，再右键框架。实体在传送门中停留 4 秒即传送；返回后有 5 秒冷却。</li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h4>盾构机与随机首领</h4>
+              <ul>
+                <li>盾构机只生成在奇点地下实心岩石区域（灵之方 / 凛冬之地），避开巨型洞窟与浮岛虚空。</li>
+                <li>每 1536×1536 网格 35% 概率一条通道：断面 9×9、长 180~340 格，尽头是铁块/铜块/侦测器/红石灯等搭成的盾构机。</li>
+                <li>玩家进入机器前方 64 格内时刷出四位首领之一（茵纳柯 / 艾曦 / 阿瓦利 / 贝茨按网格坐标确定性选择），每座只刷一次；通道内部不自然生成其他生物。</li>
+                <li>任意维度任意区块另有 1/50000 概率随机刷出一位首领（确定性判定，每区块最多一次，避开玩家 12 格内）。</li>
+              </ul>
+            </div>
+          </div>
+          <p class="small soft" style="margin-top:12px">开发备注：工程里还定义了六个独立维度（凛冬之地、飞岩行瀑、繁茂地界、丝楼迷野、灵之方、火山），各有自己的区块生成器；但 1.0.1-beta 没有为它们接入生存传送方式，只能通过管理员指令 / 数据包进入，属于未完成的实验内容。</p>
+        </div>
+      </article>
+
+      <article class="mech" id="mech-syringe">
+        <div class="mech-head">
+          <div class="mh-left"><div class="mech-ico">💉</div><div><div class="kicker">Syringes</div><h3>注射器：把一瓶药水的效果拔高一级</h3></div></div>
+          <span class="tag pink">15 种药水 + 医疗</span>
+        </div>
+        <div class="mech-body">
+          <ul>
+            <li>长按右键 <strong>1 秒</strong>进行注射：默认对自己使用，也可以对 2 格内的其他生物使用（需把准星对准它）。引导期间松开右键或目标离开 2 格范围会取消，且<strong>不消耗</strong>物品。</li>
+            <li>所有注射器在结算时都会把药水效果等级 <strong>+1 级</strong>（amplifier + 1）：例如抗火药水变抗火 II，瞬间治疗 I 变瞬间治疗 II，神龟药水的缓慢 IV / 抗性 III 变为缓慢 V / 抗性 IV。</li>
+            <li>合成：1 瓶对应药水（需精确 NBT，比如平凡的再生药水不行）+ 3 支空针管无序合成 → 3 支对应注射器。空针管由 2 铁锭 + 1 玻璃合成 16 支。</li>
+            <li><strong>医疗注射器</strong>是唯一能加速救助的注射器：主手持有并对倒地玩家按住右键，3 秒准备 + 10 秒引导即可救起（空手需要 20 秒），同时消耗 1 支；它本身注射时等同瞬间治疗 II，需在 SSC 祭坛合成。</li>
+          </ul>
+        </div>
+      </article>
+
+      <p class="more-link">状态效果已单独整理为 <a href="../pages/effects.html">状态效果一览</a>。</p></div>
+  </div>
+<footer class="wiki-footer">
+<span>人造生命（Artificial life）非官方百科 · 内容以 1.20.1forge-1.0.1-beta 为准 · 数据快照 2027-01-01</span>
+<span><a href="../pages/mechanics.html#mech-companion">伙伴机制</a> · <a href="../pages/recipes.html">配方速查</a> · <a href="#top">返回顶部 ↑</a></span>
+</footer>
+</div></main>
+</div>
+<script src="../assets/js/search-index.js"></script>
+<script src="../assets/js/wiki.js"></script>
+</body>
+</html>

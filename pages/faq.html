@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>常见问题 - 人造生命 MC百科</title>
+<meta name="description" content="常见问题：人造生命（Artificial life）Forge 1.20.1 模组资料。">
+<meta name="theme-color" content="#241736">
+<link rel="icon" href="../assets/img/logo.png">
+<link rel="stylesheet" href="../assets/css/content.css">
+<link rel="stylesheet" href="../assets/css/wiki.css">
+</head>
+<body id="top">
+<header class="wiki-top">
+  <div class="wt-inner">
+    <button class="wt-menu" id="sideToggle" type="button" aria-label="打开导航菜单" aria-controls="wikiSide" aria-expanded="false">☰</button>
+    <a class="wt-brand" href="../index.html">
+      <img src="../assets/img/logo.png" alt="">
+      <span>人造生命<small>Artificial Life Wiki</small></span>
+    </a>
+    <div class="wt-search" role="search">
+      <input id="globalSearch" type="search" placeholder="搜索物品、方块、生物、配方…" aria-label="搜索百科" autocomplete="off">
+      <div class="search-drop" id="searchDrop" hidden></div>
+    </div>
+    <div class="wt-actions">
+      <span class="wt-ver">v1.0.1-beta</span>
+      <button class="wt-random" id="randomEntry" type="button" title="随机打开一个物品、方块或生物条目">随机条目</button>
+    </div>
+  </div>
+</header>
+<div class="wiki-shell">
+<aside class="wiki-side" id="wikiSide" aria-label="百科导航"><button class="side-close" id="sideClose" type="button" aria-label="关闭导航">×</button><div class="side-group"><div class="side-title">开始</div><a class="side-link" href="../index.html">模组首页</a><a class="side-link" href="../pages/guide.html">开荒指南</a><a class="side-link" href="../pages/mechanics.html">核心机制</a><a class="side-link active" href="../pages/faq.html">常见问题</a></div><div class="side-group"><div class="side-title">物品图鉴 <span class="cnt">141</span></div><a class="side-link" href="../pages/items.html">全部物品<span class="cnt">141</span></a><a class="side-link" href="../categories/weapons.html">武器工具<span class="cnt">22</span></a><a class="side-link" href="../categories/armor.html">防具饰品<span class="cnt">22</span></a><a class="side-link" href="../categories/syringes.html">注射器<span class="cnt">17</span></a><a class="side-link" href="../categories/materials.html">材料与植物<span class="cnt">44</span></a><a class="side-link" href="../categories/boss-items.html">首领物品<span class="cnt">6</span></a><a class="side-link" href="../categories/functional.html">功能物品<span class="cnt">18</span></a><a class="side-link" href="../categories/spawn-eggs.html">刷怪蛋<span class="cnt">11</span></a><a class="side-link" href="../categories/music-discs.html">唱片<span class="cnt">1</span></a></div><div class="side-group"><div class="side-title">方块 <span class="cnt">18</span></div><a class="side-link" href="../pages/blocks.html">全部方块<span class="cnt">18</span></a></div><div class="side-group"><div class="side-title">生物与首领 <span class="cnt">15</span></div><a class="side-link" href="../pages/entities.html">全部生物与首领<span class="cnt">15</span></a><a class="side-link" href="../pages/entities.html#wild">野生幻形者<span class="cnt">8</span></a><a class="side-link" href="../pages/entities.html#bosses">首领<span class="cnt">4</span></a><a class="side-link" href="../pages/entities.html#minis">小首领<span class="cnt">3</span></a></div><div class="side-group"><div class="side-title">数据速查</div><a class="side-link" href="../pages/recipes.html">配方速查<span class="cnt">93</span></a><a class="side-link" href="../pages/progress.html">进度树<span class="cnt">16</span></a><a class="side-link" href="../pages/effects.html">状态效果<span class="cnt">13</span></a><a class="side-link" href="../pages/search.html">搜索</a></div><div class="side-note">数据版本 1.0.1-beta<br>适用 Minecraft 1.20.1 · Forge<br>共 193 个页面</div></aside>
+<div class="side-backdrop" id="sideBackdrop"></div>
+<main class="wiki-main"><div class="wiki-main-inner">
+<nav class="crumbs" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep">›</span><span class="cur">常见问题</span></nav><div class="embedded">
+    <div class="section-head">
+      <h1>常见问题</h1>
+      <p class="lead">安装、流程、卡点与版本相关的问题都收在这里。如果这里没有你的问题，先翻翻「核心机制」和对应图鉴卡片。</p>
+    </div>
+    <div class="faq-list">
+      <details class="faq" open>
+        <summary>这是独立模组吗？不装 Shape Shifter Curse 能玩吗？</summary>
+        <div class="faq-body"><p>不能。Shape Shifter Curse Forge 是硬前置（<span class="mono">mandatory=true</span>），Curios 同样是必需前置；GeckoLib 是 SSC 自身需要的动画库。模组的人造形态、祭坛配方、部分材料（月尘、塑形核心等）都直接建立在 SSC 之上。只装 Jei / Jade / 纸娃娃不会影响它运行，它们是可选联动。</p></div>
+      </details>
+      <details class="faq">
+        <summary>为什么启动时报缺少 shape_shifter_curse / curios / geckolib？</summary>
+        <div class="faq-body"><p>把对应模组装到 <span class="mono">mods</span> 文件夹并确认版本：Curios ≥ 5.14.1+1.20.1，Shape Shifter Curse Forge ≥ 1.10.4.0，GeckoLib 4.8.4；Forge 需 47.x 且游戏版本 1.20.1。多人游戏时客户端与服务端都要装齐。注意 SSC 的 modId 是下划线形式的 <span class="mono">shape_shifter_curse</span>，带连字符的只是资源命名空间，报错信息里不用担心看混。</p></div>
+      </details>
+      <details class="faq">
+        <summary>生存模式怎么去「奇点」？为什么右键传送门没反应？</summary>
+        <div class="faq-body"><p>去丛林神庙找模组固定生成的框架与激活台；或者自己用「奇点传送器」搭一个 3×4 到 21×21 的矩形边框（内部留空），并在 3 格内放一个激活台。手持「奇点传送密钥」：<strong>先右键激活台</strong>直到它发光，再<strong>右键框架</strong>。如果框架外框尺寸不对、不是矩形，或 3 格内没有已激活的激活台，传送门不会形成。激活后站进紫色门里等 4 秒即可；返回后有 5 秒冷却。</p></div>
+      </details>
+      <details class="faq">
+        <summary>钛矿、铱矿在哪里挖？为什么挖掉了没掉落？</summary>
+        <div class="faq-body"><p>深层钛矿石生成在主世界深板岩层（Y -64~0 三角分布），需要<strong>钻石镐及以上</strong>；铱矿石生成在主世界 Y -64~64，需要<strong>钛镐及以上</strong>，而且平均 8 个区块才 1 颗、暴露空气还会被丢弃 50%。心灵矿石同钻石矿分布，需要铁镐。钛矿与铱矿都不吃时运；想获得方块本体用于熔炼炉副产物，需要精准采集。另外，钛镐需要钛锭，钛锭来自深层钛矿石——所以先用钻石镐挖深层钛矿石炼出钛锭，才能挖铱矿。</p></div>
+      </details>
+      <details class="faq">
+        <summary>基因研究台的「转化」页为什么放什么都提示没有配方？</summary>
+        <div class="faq-body"><p>因为 1.0.1-beta 里转化配方表还是空的（框架与界面完成，配方内容留给后续版本补充）。目前请只用「交换」页兑换克隆密钥；兑换材料不足或物品栏满时会给出对应提示 / 把产物掉在脚边。</p></div>
+      </details>
+      <details class="faq">
+        <summary>有些物品没有合成表，是不是我漏了什么？</summary>
+        <div class="faq-body"><p>不一定是你的问题。当前版本明确处于「仅注册 / 仅贴图 / 暂无来源」状态的内容包括：实验型催化剂 I–V、特工终端机、日/月/雨蓄能电池、生机精华、灯笼花、竹筒水管、焚竹筒、好感信物与疏离信物、紫水晶碎片与护垫、赤砚与余砚、磨牙饮血与杀人如麻、行医执照与专家会诊、军规级匕首，以及星之精粹（星之精粹用于交换，但没有产出途径）与冰仙花。首领身上穿戴的装备同样不掉落。三叶/四叶苜蓿、星叶果、净化钻等虽然能获得，但当前暂无进一步用途。如果这是你从整合包或视频里看到的版本，请以对应版本的数据为准。</p></div>
+      </details>
+      <details class="faq">
+        <summary>人造形态怎么解锁？为什么终端里没有我的物种？</summary>
+        <div class="faq-body"><p>目前只有三条方案：雪狐三阶段 → 艾曦，美西螈三阶段 → 茵纳柯，蝙蝠三阶段或羽族 → 阿瓦利。需要先通过 SSC 正常游玩取得对应<strong>永久三阶段形态</strong>，再打开个人信息终端，按三阶段提交材料；第三阶段需要对应首领信物。其他 SSC 永久形态（豹猫、蜘蛛、阿努比斯狼、魔宠狐狸等）暂未配置方案。贝塔属于「协议」标签形态，当前不在终端方案中，只能通过 SSC 的形态指令等管理员方式切换。</p></div>
+      </details>
+      <details class="faq">
+        <summary>怎么获得小首领？能像宠物一样养吗？</summary>
+        <div class="faq-body"><p>正常流程是：击败首领拿到信物 → 在基因研究台交换页换克隆密钥 → 右键地面放置。它约为主首 1/20 能力，拥有 27 格背包 + 9 格物品栏，会自动拾取、穿装备、吃药、救援、在主人挂机时用鱼竿钓鱼；潜行右键切换跟随 / 巡逻 / 待命，空手右键打开界面。好感度可喂食或使用信物提升，满 10% 加 4 生命与 2 攻击。极限模式开局可免费三选一。当前艾曦/阿瓦利的克隆密钥材料（冰仙花/星之精粹）还没有生存来源，所以生存正常可做的是茵纳柯密钥。</p></div>
+      </details>
+      <details class="faq">
+        <summary>AI 对话怎么开启？会不会擅自连网？</summary>
+        <div class="faq-body"><p>默认<strong>关闭</strong>，不会自行联网。打开模组列表里本模组的「配置」界面（或编辑 <span class="mono">config/artificial_life-ai.toml</span>），启用 AI 对话，填写 OpenAI 兼容的 API 地址、API Key 与模型名称；本地服务可不填 Key。游戏内用 <span class="mono">/chat &lt;小首领名字&gt; &lt;内容&gt;</span> 对话，聊天栏右键消息可引用。允许配置对话冷却、挂机语录、对其他人开放与否及白/黑名单、是否允许 AI 执行行动。启用后对话内容会发送到你填写的服务，请自行评估隐私与费用。</p></div>
+      </details>
+      <details class="faq">
+        <summary>倒地了怎么起来？独自一人怎么办？</summary>
+        <div class="faq-body"><p>倒地持续 3 分钟（极限模式 6 分钟）。别人可以空手（20 秒）或主手持医疗注射器（10 秒）对准你按住右键来救你——先有 3 秒准备，再是引导，距离要在 2 格内。若你处于<strong>阿瓦利 / 艾曦 / 茵纳柯</strong>形态（卫戍标签），可以空手长按右键自救，时长 65 − 10×难度 秒；极限模式再减半。实在不行按默认 E 长按 3 秒放弃挣扎；最终死亡时仍有背水一战概率（基础 0.01% + 每次真死 +0.01%，极限模式的饮食与生存天数还会额外加成）。</p></div>
+      </details>
+      <details class="faq">
+        <summary>三个游戏规则分别是什么？默认值？</summary>
+        <div class="faq-body"><p><span class="mono">artificial_life:singularity_difficult_level</span>：奇点生物强度，整数 1~100，默认 1。<br><span class="mono">artificial_life:downed_rescue_enabled</span>：倒地/救助系统，默认 true；关闭后致命伤害直接走原版死亡。<br><span class="mono">artificial_life:infinite_last_stand</span>：无限背水一战，默认 false；关闭时每条命最多触发一次，开启后可重复触发但间隔 5 分钟冷却。<br>可用 <span class="mono">/gamerule</span> 修改，或创建世界时在编辑游戏规则面板里设置。</p></div>
+      </details>
+      <details class="faq">
+        <summary>支持多人吗？客户端和服务端都要装吗？</summary>
+        <div class="faq-body"><p>模组包含大量服务端逻辑（倒地、心灵、首领、小首领、维度等），不是纯客户端模组：专用服务器与客户端都要安装模组及必需前置。可选的 JEI、Jade、纸娃娃仅客户端；Changed 也是可选的客户端侧联动。AI 对话在公共配置中设置，由服务端发起请求，因此请由服主决定是否启用与如何配置白/黑名单。</p></div>
+      </details>
+      <details class="faq">
+        <summary>可以转载、整合或二次分发这个模组吗？</summary>
+        <div class="faq-body"><p>模组的许可在 <span class="mono">gradle.properties</span> / 生成的 <span class="mono">mods.toml</span> 中声明为 <strong>All Rights Reserved（保留所有权利）</strong>；工程根目录的 LICENSE.txt 与 CREDITS.txt 是 Forge MDK 模板，不代表本模组授权。因此本百科只提供基于源码整理的资料，不重新分发模组 jar。整合包、搬运或二次发布前请先联系作者（NoFoxTalk 等五人）取得许可。本百科页面也请仅作个人查阅使用。</p></div>
+      </details>
+      <details class="faq">
+        <summary>这个百科是官方的吗？数据从哪来？</summary>
+        <div class="faq-body"><p>不是官方页面，而是根据本地 IntelliJ IDEA 工程 <span class="mono">C:\MDK\forge-1.20.1-47.4.10-mdk</span> 的源码、生成的数据文件（语言、配方、进度、战利品、维度）与构建产物 <span class="mono">artificial_life-1.20.1forge-1.0.1-beta.jar</span> 整理的离线百科，快照时间为 2027-01-01。物品和方块图标、效果图标与 logo 均提取自该 jar。游戏内实际数值可能因后续版本、数据包或服务端配置而不同；如发现与游戏不一致，以游戏内为准并欢迎据此修订。</p></div>
+      </details>
+    </div>
+  </div>
+<footer class="wiki-footer">
+<span>人造生命（Artificial life）非官方百科 · 内容以 1.20.1forge-1.0.1-beta 为准 · 数据快照 2027-01-01</span>
+<span><a href="../pages/mechanics.html#mech-companion">伙伴机制</a> · <a href="../pages/recipes.html">配方速查</a> · <a href="#top">返回顶部 ↑</a></span>
+</footer>
+</div></main>
+</div>
+<script src="../assets/js/search-index.js"></script>
+<script src="../assets/js/wiki.js"></script>
+</body>
+</html>

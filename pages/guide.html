@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>开荒指南 - 人造生命 MC百科</title>
+<meta name="description" content="开荒指南：人造生命（Artificial life）Forge 1.20.1 模组资料。">
+<meta name="theme-color" content="#241736">
+<link rel="icon" href="../assets/img/logo.png">
+<link rel="stylesheet" href="../assets/css/content.css">
+<link rel="stylesheet" href="../assets/css/wiki.css">
+</head>
+<body id="top">
+<header class="wiki-top">
+  <div class="wt-inner">
+    <button class="wt-menu" id="sideToggle" type="button" aria-label="打开导航菜单" aria-controls="wikiSide" aria-expanded="false">☰</button>
+    <a class="wt-brand" href="../index.html">
+      <img src="../assets/img/logo.png" alt="">
+      <span>人造生命<small>Artificial Life Wiki</small></span>
+    </a>
+    <div class="wt-search" role="search">
+      <input id="globalSearch" type="search" placeholder="搜索物品、方块、生物、配方…" aria-label="搜索百科" autocomplete="off">
+      <div class="search-drop" id="searchDrop" hidden></div>
+    </div>
+    <div class="wt-actions">
+      <span class="wt-ver">v1.0.1-beta</span>
+      <button class="wt-random" id="randomEntry" type="button" title="随机打开一个物品、方块或生物条目">随机条目</button>
+    </div>
+  </div>
+</header>
+<div class="wiki-shell">
+<aside class="wiki-side" id="wikiSide" aria-label="百科导航"><button class="side-close" id="sideClose" type="button" aria-label="关闭导航">×</button><div class="side-group"><div class="side-title">开始</div><a class="side-link" href="../index.html">模组首页</a><a class="side-link active" href="../pages/guide.html">开荒指南</a><a class="side-link" href="../pages/mechanics.html">核心机制</a><a class="side-link" href="../pages/faq.html">常见问题</a></div><div class="side-group"><div class="side-title">物品图鉴 <span class="cnt">141</span></div><a class="side-link" href="../pages/items.html">全部物品<span class="cnt">141</span></a><a class="side-link" href="../categories/weapons.html">武器工具<span class="cnt">22</span></a><a class="side-link" href="../categories/armor.html">防具饰品<span class="cnt">22</span></a><a class="side-link" href="../categories/syringes.html">注射器<span class="cnt">17</span></a><a class="side-link" href="../categories/materials.html">材料与植物<span class="cnt">44</span></a><a class="side-link" href="../categories/boss-items.html">首领物品<span class="cnt">6</span></a><a class="side-link" href="../categories/functional.html">功能物品<span class="cnt">18</span></a><a class="side-link" href="../categories/spawn-eggs.html">刷怪蛋<span class="cnt">11</span></a><a class="side-link" href="../categories/music-discs.html">唱片<span class="cnt">1</span></a></div><div class="side-group"><div class="side-title">方块 <span class="cnt">18</span></div><a class="side-link" href="../pages/blocks.html">全部方块<span class="cnt">18</span></a></div><div class="side-group"><div class="side-title">生物与首领 <span class="cnt">15</span></div><a class="side-link" href="../pages/entities.html">全部生物与首领<span class="cnt">15</span></a><a class="side-link" href="../pages/entities.html#wild">野生幻形者<span class="cnt">8</span></a><a class="side-link" href="../pages/entities.html#bosses">首领<span class="cnt">4</span></a><a class="side-link" href="../pages/entities.html#minis">小首领<span class="cnt">3</span></a></div><div class="side-group"><div class="side-title">数据速查</div><a class="side-link" href="../pages/recipes.html">配方速查<span class="cnt">93</span></a><a class="side-link" href="../pages/progress.html">进度树<span class="cnt">16</span></a><a class="side-link" href="../pages/effects.html">状态效果<span class="cnt">13</span></a><a class="side-link" href="../pages/search.html">搜索</a></div><div class="side-note">数据版本 1.0.1-beta<br>适用 Minecraft 1.20.1 · Forge<br>共 193 个页面</div></aside>
+<div class="side-backdrop" id="sideBackdrop"></div>
+<main class="wiki-main"><div class="wiki-main-inner">
+<nav class="crumbs" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep">›</span><span class="cur">开荒指南</span></nav><div class="embedded">
+    <div class="section-head">
+      <h1>开荒指南：从第一棵草到第一道奇点之门</h1>
+      <p class="lead">下面的路线按「生存模式正常推进」整理，不依赖创造模式。每一步都标注了关键材料与容易卡住的地方；想要数值细节，可跳到 <a href="../pages/mechanics.html" style="color:#6a3cc7;text-decoration:underline">核心机制</a>。</p>
+    </div>
+
+    <div class="timeline">
+      <div class="step">
+        <div class="step-num">0</div>
+        <div class="step-body">
+          <h3>先装对环境</h3>
+          <p>在 Forge 1.20.1 中同时安装 <strong>Curios</strong>、<strong>Shape Shifter Curse Forge</strong> 及它所需的 <strong>GeckoLib</strong>，再放入人造生命。多人游戏时服务端与客户端都要装齐必需前置；JEI、Jade、纸娃娃是客户端可选项。</p>
+          <div class="kv"><span class="tag violet">Forge 1.20.1</span><span class="tag violet">Curios</span><span class="tag violet">Shape Shifter Curse</span><span class="tag violet">GeckoLib</span></div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>前期生存：挖矿、打草、摸箱子</h3>
+          <ul>
+            <li><strong>打草</strong>：破坏草、高草丛、蕨时，10% 额外掉落三叶苜蓿、1% 额外掉落四叶苜蓿（当前版本暂无用途，可以先收着）。</li>
+            <li><strong>摸奖励箱</strong>：任意 <span class="mono">chests/*</span> 战利品箱有 10% 概率额外刷出一件雪狐 / 羽族 / 美西螈主题饰品（基础版权重 2，强化版权重 1，共 6 种）；另有 0.5% 概率额外出一块厚碳纤维。</li>
+            <li><strong>找野生幻形者</strong>：主世界河流会自然生成美西螈幻形者；其余自然生成集中在奇点维度的对应地形。前期遇到野生幻形者可以先用好感信物或食物培养关系。</li>
+            <li><strong>开矿</strong>：心灵矿石（分布同钻石矿，铁镐）→ 粗心灵矿石；深层钛矿石（仅在深板岩层 Y -64~0，钻石镐，稀有）→ 粗钛矿石；铱矿石（Y -64~64，极稀有，需钛镐）→ 粗铱矿石。钛矿与铱矿都不吃时运，精准采集则掉方块本体。</li>
+            <li><strong>钓鱼</strong>：在竹林生物群系钓鱼，每次成功有 10% 额外获得一个竹筒；竹筒丢进水里变竹筒水管，丢进岩浆变焚竹筒（二者当前均无进一步用途）。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>在 SSC 祭坛造出熔炼炉</h3>
+          <p>熔炼炉的配方是 <strong>4 铜锭 + 2 高炉 + 2 烟熏炉 + 1 熔炉</strong>，必须在 Shape Shifter Curse 的祭坛上完成（400 tick，月尘 8）。</p>
+          <ul>
+            <li>打开熔炼炉：左侧放被融炼物与燃料，中间放<strong>催化剂</strong>（不消耗，只加速），右侧上方出主产物、下方按概率出副产物。</li>
+            <li>它接受的是<strong>熔炉（Smelting）配方</strong>，不是高炉配方；所有原版熔炉配方都能用，且原版配方没有副产物。</li>
+            <li>第一轮目标：烧<strong>沙子</strong>（玻璃 + 50% 粗硅粉）、烧<strong>粗铁块</strong>（铁块 + 50% 精铁）、烧<strong>粗金块</strong>（金块 + 50% 玉金）、烧<strong>粗铜块</strong>（铜块，无副产物）。</li>
+            <li>有了铁/金/钻石，就可以在工作台合成对应催化剂：8 个材料围一圈熔炼炉，铁 1.25×、金 1.5×、钻石 2×、钛 2.5×、铱钛合金 4×。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>硅、碳纤维与纳米集群：把工业链串起来</h3>
+          <ul>
+            <li><strong>硅链</strong>：粗硅粉 → 熔炉/高炉 → 粗硅粒 → 9 个粗硅粒合成粗硅 → 熔炉（60 秒）/ 高炉（30 秒）→ 单晶硅。</li>
+            <li><strong>碳纤维</strong>：9 个钻石块（3×3）→ 1 个厚碳纤维；2 个厚碳纤维 → 4 个碳纤维板或 4 个碳纤维棒；6 根线 + 3 根木棍 → 3 个线缆。</li>
+            <li><strong>柔性玻璃</strong>：6 玻璃 + 2 碳纤维板 + 1 线缆 → 3 个柔性玻璃（GGG / PCP / GGG）。</li>
+            <li><strong>纳米集群</strong>：在 SSC 祭坛用 3 柔性玻璃 + 3 单晶硅 + 3 碳纤维板 → 3 个（200 tick，月尘 6）。这是终端、手环和部分高级配方的关键材料。</li>
+          </ul>
+          <div class="callout warn" style="margin-top:12px"><span class="ci">💡</span><div>深层钛矿石直接放进熔炼炉，主产物就是<strong>钛锭</strong>并可额外获得 50% <strong>粗铱粉</strong>；但只有用精准采集挖到的<strong>方块本体</strong>才能这样烧。普通挖掘得到的是粗钛矿石，只能熔出钛锭、没有粗铱粉副产物。</div></div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h3>钛与铱钛合金：装备起飞</h3>
+          <ul>
+            <li>粗钛矿石 / 深层钛矿石 → 钛锭；粗铱矿石 → 铱锭；3 个粗铱粉 → 1 个铱粒，9 个铱粒 → 1 个铱锭。</li>
+            <li><strong>8 个钛锭 + 1 个铱锭</strong>（无序）→ 9 个铱钛合金锭。</li>
+            <li>钛剑/钛砍刀/钛工具用「钛锭 + 碳纤维棒」合成；铱钛合金工具用「合金锭 + 碳纤维棒」。钛与合金的剑、砍刀命中会附带<strong>创口</strong>与额外<strong>心灵伤害</strong>。</li>
+            <li><strong>塑形甲升级</strong>：在 SSC 祭坛把下界合金塑形甲升级成钛塑形甲（头环/身甲/绑腿/脚镯），再用钛塑形甲 + 铱钛合金锭升级成铱钛合金塑形甲；两套都需要花类材料、未处理月尘与塑形核心。</li>
+            <li><strong>弓的升级链</strong>：复合弓（线缆 + 钛锭 + 弓）→ 高碳复合弓（碳纤维棒/板）→ 高碳合金复合弓（柔性玻璃 + 合金锭），全部在 SSC 祭坛合成。穿甲箭 III 级需要 4 支 II 级箭 + 1 柔性玻璃 + 4 合金锭，一次出 6 支。</li>
+            <li><strong>注射器</strong>：铁锭 + 玻璃 + 铁锭（竖排）→ 16 支空针管；1 瓶对应药水 + 3 空针管 → 3 支药水注射器。医疗注射器要在 SSC 祭坛用 4 糖霜浆果 + 1 强效治疗药水 + 3 空针管合成（一次出 3 支）。</li>
+            <li>顺手把<strong>箭矢收集器</strong>（SSC 祭坛）和<strong>个人信息终端</strong>做出来——后者是走人造形态路线的必需品。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <h3>打开奇点之门</h3>
+          <ol>
+            <li>合成<strong>奇点传送密钥</strong>：打火石 + 铱钛合金锭 + 火把（无序）。</li>
+            <li>找到一座<strong>丛林神庙</strong>：模组会固定在下层空间嵌入一个未激活的 3×4 奇点传送器框架和一个未激活的激活台（位于框架旁）。</li>
+            <li>手持密钥右键<strong>激活台</strong>，把它切换成激活状态（会发光）；再手持密钥右键<strong>框架</strong>激活传送门。框架尺寸 3×4 至 21×21，激活台必须在框架 3 格范围内。</li>
+            <li>站进传送门<strong>停留 4 秒</strong>传送到「奇点」，你会出现在灵之方中心（约 512, 0）的一小块落点平台上。</li>
+            <li>进入奇点后，可以用管理员指令 <span class="mono">/locate structure artificial_life:tbm</span> 寻找最近的盾构机（只在奇点维度可用）。</li>
+          </ol>
+          <div class="kv"><span class="tag mint">3×4 最小框架</span><span class="tag mint">21×21 最大框架</span><span class="tag">停留 4 秒</span><span class="tag">返回冷却 5 秒</span></div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <h3>探索奇点，准备首领战</h3>
+          <ul>
+            <li>奇点里五种地形各占 512×512 的方格：<strong>灵之方、凛冬之地、飞岩行瀑、丝楼迷野、繁茂地界</strong>；区域外由凛冬之地雪原无限延伸（飞岩行瀑的空岛下方是虚空）。</li>
+            <li>自然生成也按地形分配：飞岩行瀑→羽族幻形者，凛冬之地→雪狐幻形者，繁茂地界→美西螈幻形者，丝楼迷野→蜘蛛幻形者。</li>
+            <li>地下的<strong>盾构机</strong>以 1536×1536 为网格、每格 35% 概率生成，一条 9×9 断面、180~340 格长的通道尽头就是机器。玩家走到机器前方 64 格内时，会刷出四位首领中的一位（按网格坐标固定，每座只刷一次）。</li>
+            <li>任意维度还有极低概率（每个区块 1/50000）的随机首领刷新，别以为家里绝对安全。</li>
+            <li>默认难度为 1；难度规则会线性提高首领生命与部分攻击。觉得打不过就先把难度压低，或先去把装备补齐。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">7</div>
+        <div class="step-body">
+          <h3>信物 → 基因研究台 → 小首领伙伴</h3>
+          <p>击败<strong>茵纳柯 / 艾曦 / 阿瓦利</strong>必定掉落各自信物；<strong>贝茨</strong>不掉信物。四位首领击杀时各有 5% 概率额外掉落音乐唱片《人造生命》。</p>
+          <ul>
+            <li>制作<strong>基因研究台</strong>（SSC 祭坛：4 钛锭 + 2 柔性玻璃 + 2 红石块 + 1 纳米集群），打开后切到「交换」页。</li>
+            <li>兑换克隆密钥：茵纳柯信物×1 + 纳米集群×8 + 心灵晶簇×8；艾曦信物×1 + 冰仙花×8 + 钛锭×8；阿瓦利信物×1 + 星之精粹×8 + 碳纤维板×8。</li>
+            <li>右键地面使用密钥，即可放置对应小首领；它拥有约首领 1/20 的能力，可交互背包、拾取物品并接入好感度系统。</li>
+            <li>如果你是<strong>极限模式</strong>世界，首次登录后会弹出选择界面，可从三种小首领中免费自选一只作为开局伙伴（每个玩家仅一次）。</li>
+          </ul>
+          <div class="callout warn" style="margin-top:12px"><span class="ci">🧪</span><div><b>当前卡点：</b>「冰仙花」与「星之精粹」在 1.0.1-beta 中没有合成或掉落来源，所以正常生存只有茵纳柯的克隆密钥材料是齐全的；另外两条兑换在生存里暂时无法凑齐（除非版本更新或管理员发放）。基因研究台的「转化」页目前也没有任何配方。</div></div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">8</div>
+        <div class="step-body">
+          <h3>把诅咒转化为力量：人造形态</h3>
+          <ol>
+            <li>在 SSC 中取得对应<strong>永久三阶段形态</strong>：雪狐（<span class="mono">snow_fox_3</span>）、美西螈（<span class="mono">axolotl_3</span>）或蝙蝠/羽族（<span class="mono">bat_3</span> / <span class="mono">bat_3_sub_avali</span>）。</li>
+            <li>合成并右键打开<strong>个人信息终端</strong>，在「转化阶段」里查看自己当前形态的转化方案。</li>
+            <li>每个方案共 3 个阶段：第 1 阶段需要一种熔炼炉副产物矿材（2~6 个）+ 一种 SSC 基础材料（2~4 个）；第 2 阶段矿材 4~12 个 + SSC 进阶材料 3~6 个；第 3 阶段需要<strong>对应首领信物 ×1</strong> + 矿材 6~18 个 + SSC 进阶材料 4~8 个。具体材料与数量对每个玩家是确定的（按 UUID 抽取），不同玩家可能不同。</li>
+            <li>完成三阶段后即可转化为对应人造形态，并解锁「心灵的回响」进度；已解锁的形态会被记录下来。</li>
+            <li>制作<strong>形态切换手环</strong>（SSC 祭坛：8 纳米集群 + 8 铱钛合金锭 + 1 信标），放在背包或佩戴在手环栏，按 <strong>C</strong>（默认）打开面板 / 轮盘切换形态；移入中心并确认可变回人类。</li>
+          </ol>
+          <div class="kv"><span class="tag pink">雪狐三阶段 → 艾曦</span><span class="tag pink">美西螈三阶段 → 茵纳柯</span><span class="tag pink">蝙蝠/羽族 → 阿瓦利</span><span class="tag amber">贝塔暂未接入终端转化</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-sub">
+      <h3>常用指令与规则速查</h3>
+      <p>以下指令需要权限等级 2（管理员 / 开启作弊）</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>用途</th><th>指令 / 规则</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>查找盾构机</td><td><span class="mono">/locate structure artificial_life:tbm</span></td><td>仅在奇点维度可用；会给出机器正前方坐标，可点击坐标直接填入传送指令。</td></tr>
+          <tr><td>调整奇点生物强度</td><td><span class="mono">/gamerule artificial_life:singularity_difficult_level &lt;1~100&gt;</span></td><td>默认 1；影响首领生命上限与部分攻击数值。也会出现在创建世界的「编辑游戏规则」面板中。</td></tr>
+          <tr><td>倒地 / 救助开关</td><td><span class="mono">/gamerule artificial_life:downed_rescue_enabled &lt;true|false&gt;</span></td><td>默认 true。关闭后致命伤害直接按原版死亡处理，所有救助机制失效。</td></tr>
+          <tr><td>无限背水一战</td><td><span class="mono">/gamerule artificial_life:infinite_last_stand &lt;true|false&gt;</span></td><td>默认 false（每条命最多触发一次）；开启后可无限触发，每次间隔 5 分钟冷却。</td></tr>
+          <tr><td>与小首领 AI 对话</td><td><span class="mono">/chat &lt;小首领名字&gt; &lt;说话内容&gt;</span></td><td>需先在配置中启用 AI 对话并填写 API；聊天栏右键消息可引用该句。</td></tr>
+          <tr><td>SSC 形态指令</td><td><span class="mono">/shape_shifter_curse set_form …</span></td><td>贝塔等未接入终端转化的形态目前需借助 SSC 的形态指令（参数以所装 SSC 版本为准）。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+<footer class="wiki-footer">
+<span>人造生命（Artificial life）非官方百科 · 内容以 1.20.1forge-1.0.1-beta 为准 · 数据快照 2027-01-01</span>
+<span><a href="../pages/mechanics.html#mech-companion">伙伴机制</a> · <a href="../pages/recipes.html">配方速查</a> · <a href="#top">返回顶部 ↑</a></span>
+</footer>
+</div></main>
+</div>
+<script src="../assets/js/search-index.js"></script>
+<script src="../assets/js/wiki.js"></script>
+</body>
+</html>

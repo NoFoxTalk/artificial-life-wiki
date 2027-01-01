@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>进度树 - 人造生命 MC百科</title>
+<meta name="description" content="进度树：人造生命（Artificial life）Forge 1.20.1 模组资料。">
+<meta name="theme-color" content="#241736">
+<link rel="icon" href="../assets/img/logo.png">
+<link rel="stylesheet" href="../assets/css/content.css">
+<link rel="stylesheet" href="../assets/css/wiki.css">
+</head>
+<body id="top">
+<header class="wiki-top">
+  <div class="wt-inner">
+    <button class="wt-menu" id="sideToggle" type="button" aria-label="打开导航菜单" aria-controls="wikiSide" aria-expanded="false">☰</button>
+    <a class="wt-brand" href="../index.html">
+      <img src="../assets/img/logo.png" alt="">
+      <span>人造生命<small>Artificial Life Wiki</small></span>
+    </a>
+    <div class="wt-search" role="search">
+      <input id="globalSearch" type="search" placeholder="搜索物品、方块、生物、配方…" aria-label="搜索百科" autocomplete="off">
+      <div class="search-drop" id="searchDrop" hidden></div>
+    </div>
+    <div class="wt-actions">
+      <span class="wt-ver">v1.0.1-beta</span>
+      <button class="wt-random" id="randomEntry" type="button" title="随机打开一个物品、方块或生物条目">随机条目</button>
+    </div>
+  </div>
+</header>
+<div class="wiki-shell">
+<aside class="wiki-side" id="wikiSide" aria-label="百科导航"><button class="side-close" id="sideClose" type="button" aria-label="关闭导航">×</button><div class="side-group"><div class="side-title">开始</div><a class="side-link" href="../index.html">模组首页</a><a class="side-link" href="../pages/guide.html">开荒指南</a><a class="side-link" href="../pages/mechanics.html">核心机制</a><a class="side-link" href="../pages/faq.html">常见问题</a></div><div class="side-group"><div class="side-title">物品图鉴 <span class="cnt">141</span></div><a class="side-link" href="../pages/items.html">全部物品<span class="cnt">141</span></a><a class="side-link" href="../categories/weapons.html">武器工具<span class="cnt">22</span></a><a class="side-link" href="../categories/armor.html">防具饰品<span class="cnt">22</span></a><a class="side-link" href="../categories/syringes.html">注射器<span class="cnt">17</span></a><a class="side-link" href="../categories/materials.html">材料与植物<span class="cnt">44</span></a><a class="side-link" href="../categories/boss-items.html">首领物品<span class="cnt">6</span></a><a class="side-link" href="../categories/functional.html">功能物品<span class="cnt">18</span></a><a class="side-link" href="../categories/spawn-eggs.html">刷怪蛋<span class="cnt">11</span></a><a class="side-link" href="../categories/music-discs.html">唱片<span class="cnt">1</span></a></div><div class="side-group"><div class="side-title">方块 <span class="cnt">18</span></div><a class="side-link" href="../pages/blocks.html">全部方块<span class="cnt">18</span></a></div><div class="side-group"><div class="side-title">生物与首领 <span class="cnt">15</span></div><a class="side-link" href="../pages/entities.html">全部生物与首领<span class="cnt">15</span></a><a class="side-link" href="../pages/entities.html#wild">野生幻形者<span class="cnt">8</span></a><a class="side-link" href="../pages/entities.html#bosses">首领<span class="cnt">4</span></a><a class="side-link" href="../pages/entities.html#minis">小首领<span class="cnt">3</span></a></div><div class="side-group"><div class="side-title">数据速查</div><a class="side-link" href="../pages/recipes.html">配方速查<span class="cnt">93</span></a><a class="side-link active" href="../pages/progress.html">进度树<span class="cnt">16</span></a><a class="side-link" href="../pages/effects.html">状态效果<span class="cnt">13</span></a><a class="side-link" href="../pages/search.html">搜索</a></div><div class="side-note">数据版本 1.0.1-beta<br>适用 Minecraft 1.20.1 · Forge<br>共 193 个页面</div></aside>
+<div class="side-backdrop" id="sideBackdrop"></div>
+<main class="wiki-main"><div class="wiki-main-inner">
+<nav class="crumbs" aria-label="面包屑"><a href="../index.html">首页</a><span class="sep">›</span><span class="cur">进度树</span></nav><div class="embedded">
+    <div class="section-head">
+      <h1>进度树</h1>
+      <p class="lead">16 个可见进度（10 个任务、5 个目标、1 个挑战）。根进度「人造生命」进入世界即自动完成，其余从「心灵的回响」到「破釜沉舟」层层展开。</p>
+    </div>
+    <div class="adv-tree" id="advTree"><div class="adv-row root task"><span class="adv-badge">任务</span><span class="adv-title">人造生命</span><span class="adv-desc">踏上幻形与科技交织的旅途</span></div><div class="adv-node"><div class="adv-row goal"><span class="adv-badge">目标</span><span class="adv-title">现在，谁说了算？</span><span class="adv-desc">击杀一次领主</span></div></div><div class="adv-node"><div class="adv-row task"><span class="adv-badge">任务</span><span class="adv-title">复合型武器</span><span class="adv-desc">制造出复合弓</span></div></div><div class="adv-node"><div class="adv-row task"><span class="adv-badge">任务</span><span class="adv-title">这里是哪？</span><span class="adv-desc">进入“奇点”</span></div></div><div class="adv-node"><div class="adv-row goal"><span class="adv-badge">目标</span><span class="adv-title">背水一战</span><span class="adv-desc">触发一次背水一战</span></div><div class="adv-branch"><div class="adv-node"><div class="adv-row challenge"><span class="adv-badge">挑战</span><span class="adv-title">破釜沉舟</span><span class="adv-desc">当队伍内仅剩你一个未倒地，且附近依旧存在敌人</span></div></div></div></div><div class="adv-node"><div class="adv-row task"><span class="adv-badge">任务</span><span class="adv-title">心灵的回响</span><span class="adv-desc">进入人造形态路线</span></div><div class="adv-branch"><div class="adv-node"><div class="adv-row task"><span class="adv-badge">任务</span><span class="adv-title">呼朋唤友</span><span class="adv-desc">拥有一只愿意服从于你的幻形者或首领</span></div><div class="adv-branch"><div class="adv-node"><div class="adv-row goal"><span class="adv-badge">目标</span><span class="adv-title">好多毛茸茸！</span><span class="adv-desc">身边聚集超过 5 只玩家幻形者</span></div></div></div></div></div></div><div class="adv-node"><div class="adv-row task"><span class="adv-badge">任务</span><span class="adv-title">这里不让睡觉</span><span class="adv-desc">救助一次队友</span></div><div class="adv-branch"><div class="adv-node"><div class="adv-row task"><span class="adv-badge">任务</span><span class="adv-title">不是哥们儿？</span><span class="adv-desc">救助 50 次队友</span></div><div class="adv-branch"><div class="adv-node"><div class="adv-row goal"><span class="adv-badge">目标</span><span class="adv-title">战地医生</span><span class="adv-desc">救助 100 次队友</span></div></div></div></div></div></div><div class="adv-node"><div class="adv-row task"><span class="adv-badge">任务</span><span class="adv-title">还没结束</span><span class="adv-desc">自救一次</span></div><div class="adv-branch"><div class="adv-node"><div class="adv-row task"><span class="adv-badge">任务</span><span class="adv-title">还来？</span><span class="adv-desc">自救 50 次</span></div><div class="adv-branch"><div class="adv-node"><div class="adv-row goal"><span class="adv-badge">目标</span><span class="adv-title">仰卧起坐</span><span class="adv-desc">自救 100 次</span></div></div></div></div></div></div><div class="adv-node"><div class="adv-row task"><span class="adv-badge">任务</span><span class="adv-title">来超硬的</span><span class="adv-desc">熔炼出钛锭</span></div></div></div>
+    <div class="callout stack"><span class="ci">🏅</span><div><b>几个容易漏掉的进度：</b>「呼朋唤友」只需拥有一只愿意服从你的幻形者或首领；「好多毛茸茸！」要求身边聚集超过 5 只玩家幻形者；「破釜沉舟」要求队伍里仅剩你一个未倒地且附近仍有敌人；医疗线六个进度分别统计救助他人与自救各 1、50、100 次，救起队友、被队友救起或成功自救都会推进对应计数。</div></div>
+  </div>
+<footer class="wiki-footer">
+<span>人造生命（Artificial life）非官方百科 · 内容以 1.20.1forge-1.0.1-beta 为准 · 数据快照 2027-01-01</span>
+<span><a href="../pages/mechanics.html#mech-companion">伙伴机制</a> · <a href="../pages/recipes.html">配方速查</a> · <a href="#top">返回顶部 ↑</a></span>
+</footer>
+</div></main>
+</div>
+<script src="../assets/js/search-index.js"></script>
+<script src="../assets/js/wiki.js"></script>
+</body>
+</html>
