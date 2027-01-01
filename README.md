@@ -1,5 +1,9 @@
 # 人造生命 · 多页面百科（类 MC 百科结构）
 
+> **已上线**：<https://nofoxtalk.github.io/artificial-life-wiki/>  
+> GitHub 仓库：<https://github.com/NoFoxTalk/artificial-life-wiki>  
+> 部署方式：GitHub Pages（main 分支根目录，`.nojekyll` 关闭 Jekyll 处理）
+
 这里是把之前的离线单页站改造成的**多页面静态百科网站**。页面结构参考了 MC 百科（mcmod.cn）的阅读方式：左侧分类导航、顶部搜索、面包屑、每个物品 / 方块 / 生物单独一个条目页、右侧资料卡、相关配方与相关条目互链。
 
 - 共 **193 个 HTML 页面**
